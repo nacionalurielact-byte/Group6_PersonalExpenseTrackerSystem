@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrackSystem - Admin Portal & Direct Transfer Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gcash: '#005CE6',
+            maya: '#1BA085',
+            bdo: '#002A54',
+            paypal: '#003087',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+<body class="h-full bg-slate-900 text-slate-100 antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <aside class="w-full md:w-64 bg-slate-950 border-r border-slate-800 flex flex-col justify-between shrink-0 p-6">
+      <div>
+        <div class="flex items-center space-x-3 mb-8">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 text-xl">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-base tracking-tight text-white">PayTrack<span class="text-blue-500">Admin</span></h2>
+            <span class="text-[10px] text-slate-400 font-mono">System Oversight Portal</span>
+          </div>
+        </div>
+
+        <nav class="space-y-2">
+          <button onclick="switchTab('users')" id="nav-users" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm transition">
+            <i class="fa-solid fa-folder-tree w-5"></i>
+            <span>User Folders</span>
+          </button>
+          <button onclick="switchTab('transfer')" id="nav-transfer" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 transition font-medium text-sm">
+            <i class="fa-solid fa-paper-plane w-5 text-emerald-400"></i>
+            <span>External Transfer</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 text-xs text-slate-500 text-center">
+        Server: <span class="text-blue-400 font-mono">localhost:3000</span>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-900">
+
+      <section id="tab-users" class="space-y-8">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black tracking-tight">Registered User Folders</h1>
+            <p class="text-xs md:text-sm text-slate-400">Click any user container below to inspect their full balance breakdown and transaction ledger.</p>
+          </div>
+          <button onclick="loadUserFolders()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-slate-700 transition flex items-center gap-2">
+            <i class="fa-solid fa-rotate text-blue-400"></i>
+            <span>Refresh System Data</span>
+          </button>
+        </header>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Select User Account (Folder)</h3>
+          <div id="users-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          </div>
+        </div>
+
+        <div id="user-inspector-panel" class="hidden space-y-6 pt-6 border-t border-slate-800">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800">
+            <div class="flex items-center space-x-4">
+              <div id="inspect-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-lg">
+                --
+              </div>
+              <div>
+                <h2 id="inspect-name" class="text-xl font-bold text-white">Select a user</h2>
+                <div class="flex items-center space-x-3 text-xs text-slate-400 mt-1">
+                  <span>Username: <strong id="inspect-username" class="text-blue-400 font-mono">--</strong></span>
+                  <span>•</span>
+                  <span>Gmail: <strong id="inspect-gmail" class="text-emerald-400 font-mono">--</strong></span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Combined Net Balance</span>
+              <span id="inspect-total-balance" class="text-2xl md:text-3xl font-black text-emerald-400">₱0.00</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <span class="text-xs text-slate-400 font-bold block mb-1">GCash Balance</span>
+              <span id="inspect-gcash" class="text-lg font-extrabold text-blue-400">₱0.00</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <span class="text-xs text-slate-400 font-bold block mb-1">Maya Balance</span>
+              <span id="inspect-maya" class="text-lg font-extrabold text-emerald-400">₱0.00</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <span class="text-xs text-slate-400 font-bold block mb-1">BDO Bank Balance</span>
+              <span id="inspect-bdo" class="text-lg font-extrabold text-indigo-400">₱0.00</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <span class="text-xs text-slate-400 font-bold block mb-1">PayPal Balance</span>
+              <span id="inspect-paypal" class="text-lg font-extrabold text-purple-400">₱0.00</span>
+            </div>
+          </div>
+          <div class="bg-slate-950 rounded-2xl border border-slate-800 p-6">
+            <h3 class="text-base font-bold text-white mb-4 flex items-center justify-between">
+              <span>Transaction History Ledger</span>
+              <span id="inspect-tx-count" class="text-xs text-slate-400 font-normal">0 entries</span>
+            </h3>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs font-semibold text-slate-400 uppercase">
+                    <th class="py-3 px-4">Description / Item</th>
+                    <th class="py-3 px-4">Wallet</th>
+                    <th class="py-3 px-4">Timestamp</th>
+                    <th class="py-3 px-4 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="inspect-ledger-body" class="divide-y divide-slate-800 text-sm">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-transfer" class="hidden max-w-xl mx-auto py-6 space-y-6">
+        <header class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mx-auto mb-3 border border-emerald-500/20">
+            <i class="fa-solid fa-paper-plane"></i>
+          </div>
+          <h1 class="text-2xl font-black text-white">External Money Sender</h1>
+          <p class="text-xs text-slate-400 mt-1">Send funds directly to any PayTrackSystem user account from outside the main app.</p>
+        </header>
+
+        <form onsubmit="handleAdminSendMoney(event)" class="bg-slate-950 p-6 md:p-8 rounded-2xl border border-slate-800 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Target Recipient (Username or Gmail)</label>
+            <input type="text" id="send-target-user" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. uriel or uriel@gmail.com">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Target E-Wallet</label>
+            <select id="send-target-wallet" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none font-semibold">
+              <option value="gcash">GCash</option>
+              <option value="maya">Maya</option>
+              <option value="bdo">BDO Bank</option>
+              <option value="paypal">PayPal</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Amount to Credit (₱)</label>
+            <input type="number" step="0.01" min="1" id="send-amount" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="500.00">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Sender Reference Note</label>
+            <input type="text" id="send-note" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Admin Deposit / Gift Transfer">
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/25 transition">
+            Process Direct Money Transfer
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+    let allUsers = [];
+    let activeUsername = null;
+
+    function formatPeso(num) {
+      return Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-users').classList.toggle('hidden', tab !== 'users');
+      document.getElementById('tab-transfer').classList.toggle('hidden', tab !== 'transfer');
+      
+      const navUsers = document.getElementById('nav-users');
+      const navTransfer = document.getElementById('nav-transfer');
+
+      if (tab === 'users') {
+        navUsers.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm transition";
+        navTransfer.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 transition font-medium text-sm";
+      } else {
+        navUsers.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 transition font-medium text-sm";
+        navTransfer.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm transition";
+      }
+    }
+
+    async function loadUserFolders() {
+      const grid = document.getElementById('users-grid');
+      grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-500 text-sm">Loading user folders from server...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/users`);
+        const data = await res.json();
+
+        if (!res.ok || !data.success || !Array.isArray(data.users)) {
+          grid.innerHTML = '<div class="col-span-full py-8 text-center text-rose-400 text-sm">Could not load users. Make sure server API `/api/admin/users` exists.</div>';
+          return;
+        }
+
+        allUsers = data.users;
+        renderUsersGrid();
+      } catch (err) {
+        grid.innerHTML = '<div class="col-span-full py-8 text-center text-rose-400 text-sm">Cannot reach server on localhost:3000.</div>';
+      }
+    }
+
+    function renderUsersGrid() {
+      const grid = document.getElementById('users-grid');
+      grid.innerHTML = '';
+
+      if (allUsers.length === 0) {
+        grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-500 text-sm">No registered user folders found.</div>';
+        return;
+      }
+
+      allUsers.forEach(user => {
+        const balances = user.balances || { gcash: 0, maya: 0, bdo: 0, paypal: 0 };
+        const totalNet = Object.values(balances).reduce((acc, c) => acc + Number(c || 0), 0);
+        const name = user.name || user.username || 'User';
+        const initials = name.split(/\s+/).filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'US';
+        const isSelected = user.username === activeUsername;
+
+        const card = document.createElement('div');
+        card.onclick = () => inspectUser(user.username);
+        card.className = `cursor-pointer p-5 rounded-2xl bg-slate-950 border ${isSelected ? 'border-blue-500 ring-2 ring-blue-500/50' : 'border-slate-800 hover:border-slate-700'} transition shadow-md group`;
+        card.innerHTML = `
+          <div class="flex items-center space-x-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              ${initials}
+            </div>
+            <div class="overflow-hidden">
+              <h4 class="font-bold text-sm text-white group-hover:text-blue-400 transition truncate">${name}</h4>
+              <span class="text-xs text-slate-400 font-mono truncate block">@${user.username}</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-900 flex justify-between items-center text-xs">
+            <span class="text-slate-400 font-medium">Net Balance</span>
+            <span class="font-black text-emerald-400">₱${formatPeso(totalNet)}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function inspectUser(username) {
+      activeUsername = username;
+      renderUsersGrid();
+
+      const user = allUsers.find(u => u.username === username);
+      if (!user) return;
+
+      const panel = document.getElementById('user-inspector-panel');
+      panel.classList.remove('hidden');
+
+      const name = user.name || user.username;
+      const initials = name.split(/\s+/).filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'US';
+
+      document.getElementById('inspect-name').innerText = name;
+      document.getElementById('inspect-username').innerText = user.username;
+      document.getElementById('inspect-gmail').innerText = user.gmail || `${user.username}@gmail.com`;
+      document.getElementById('inspect-avatar').innerText = initials;
+
+      const balances = user.balances || { gcash: 0, maya: 0, bdo: 0, paypal: 0 };
+      const totalNet = Object.values(balances).reduce((acc, c) => acc + Number(c || 0), 0);
+
+      document.getElementById('inspect-total-balance').innerText = '₱' + formatPeso(totalNet);
+      document.getElementById('inspect-gcash').innerText = '₱' + formatPeso(balances.gcash);
+      document.getElementById('inspect-maya').innerText = '₱' + formatPeso(balances.maya);
+      document.getElementById('inspect-bdo').innerText = '₱' + formatPeso(balances.bdo);
+      document.getElementById('inspect-paypal').innerText = '₱' + formatPeso(balances.paypal);
+
+      const tbody = document.getElementById('inspect-ledger-body');
+      tbody.innerHTML = '';
+
+      const txs = Array.isArray(user.transactions) ? user.transactions : [];
+      document.getElementById('inspect-tx-count').innerText = `${txs.length} entries`;
+
+      if (txs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-slate-500 text-xs">No transactions recorded for this user folder.</td></tr>';
+        return;
+      }
+
+      txs.forEach(tx => {
+        const isDeposit = tx.type === 'deposit' || tx.amount > 0;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/50 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-200">${tx.title || tx.item || 'Expense'}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-blue-400">${tx.wallet}</span></td>
+          <td class="py-3 px-4 text-xs font-mono text-slate-400">${tx.timestamp || 'N/A'}</td>
+          <td class="py-3 px-4 text-right font-bold ${isDeposit ? 'text-emerald-400' : 'text-rose-400'}">
+            ${isDeposit ? '+' : '-'}₱${formatPeso(Math.abs(tx.amount || tx.price || 0))}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handleAdminSendMoney(e) {
+      e.preventDefault();
+      const targetUser = document.getElementById('send-target-user').value.trim().toLowerCase();
+      const wallet = document.getElementById('send-target-wallet').value;
+      const amount = parseFloat(document.getElementById('send-amount').value);
+      const note = document.getElementById('send-note').value.trim() || 'Admin Deposit Transfer';
+
+      if (!targetUser || isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid user and positive amount.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/send-money`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            identifier: targetUser,
+            wallet: wallet,
+            amount: amount,
+            note: note
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert(data.message || 'Transfer failed.');
+          return;
+        }
+
+        alert(`Success! Credited ₱${formatPeso(amount)} into ${data.username}'s ${wallet.toUpperCase()} wallet.`);
+        document.getElementById('send-amount').value = '';
+        document.getElementById('send-note').value = '';
+        switchTab('users');
+        loadUserFolders();
+      } catch (err) {
+        alert('Error sending money request to Node.js server.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadUserFolders();
+    });
+  </script>
+</body>
+</html>

@@ -24,6 +24,7 @@ const DEFAULT_FOLDERS = {
   uriel: {
     name: 'Uriel Nacional',
     username: 'uriel',
+    gmail: 'uriel@gmail.com',
     password: 'password123',
     isDarkMode: false,
     balances: {
@@ -39,6 +40,7 @@ const DEFAULT_FOLDERS = {
         title: 'Shoes',
         amount: 3499.0,
         wallet: 'gcash',
+        type: 'expense',
         icon: 'fa-shoe-prints',
         timestamp: '2026-12-01 08:30 AM'
       },
@@ -47,6 +49,7 @@ const DEFAULT_FOLDERS = {
         title: 'Coffee',
         amount: 185.0,
         wallet: 'maya',
+        type: 'expense',
         icon: 'fa-mug-hot',
         timestamp: '2026-12-01 07:45 AM'
       }
@@ -63,6 +66,7 @@ function normalizeWallet(wallet) {
 function ensureFolderShape(folder) {
   return {
     ...folder,
+    gmail: folder.gmail || `${String(folder.username || 'user').toLowerCase()}@gmail.com`,
     balances: {
       gcash: Number(folder.balances?.gcash ?? 0),
       maya: Number(folder.balances?.maya ?? folder.balances?.paymaya ?? 0),
@@ -113,6 +117,23 @@ function sanitizeFolder(folder) {
   return safeData;
 }
 
+function findUserKeyByIdentifier(identifier) {
+  const cleanId = String(identifier || '').trim().toLowerCase();
+  if (!cleanId) return null;
+
+  if (userFolders[cleanId]) {
+    return cleanId;
+  }
+
+  return Object.keys(userFolders).find((key) => {
+    const folder = userFolders[key];
+    return (
+      String(folder.username || '').toLowerCase() === cleanId ||
+      String(folder.gmail || '').toLowerCase() === cleanId
+    );
+  }) || null;
+}
+
 function getLocalIPv4() {
   const interfaces = os.networkInterfaces();
   for (const name of Object.keys(interfaces)) {
@@ -125,19 +146,20 @@ function getLocalIPv4() {
   return 'YOUR_LAPTOP_IP';
 }
 
-// Root route -> Expense.html
 app.get('/', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'Expense.html'));
 });
 
-// Direct route helper -> paymaya.html
 app.get('/paymaya', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'paymaya.html'));
 });
 
-// Sign up (create user folder)
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
+});
+
 app.post('/api/auth/signup', (req, res) => {
-  const { name, username, password } = req.body || {};
+  const { name, username, gmail, password } = req.body || {};
   const cleanUser = String(username || '').trim().toLowerCase();
 
   if (!cleanUser || !password) {
@@ -151,6 +173,7 @@ app.post('/api/auth/signup', (req, res) => {
   userFolders[cleanUser] = ensureFolderShape({
     name: String(name || cleanUser).trim(),
     username: cleanUser,
+    gmail: String(gmail || `${cleanUser}@gmail.com`).trim().toLowerCase(),
     password: String(password),
     isDarkMode: false,
     balances: {
@@ -167,42 +190,40 @@ app.post('/api/auth/signup', (req, res) => {
   return res.json({ success: true, folder: sanitizeFolder(userFolders[cleanUser]) });
 });
 
-// Log in (open user folder)
 app.post('/api/auth/login', (req, res) => {
-  const { username, password } = req.body || {};
-  const cleanUser = String(username || '').trim().toLowerCase();
+  const { username, identifier, password } = req.body || {};
+  const loginId = identifier || username;
+  const userKey = findUserKeyByIdentifier(loginId);
 
-  const folder = userFolders[cleanUser];
-  if (!folder) {
-    return res.status(404).json({ success: false, message: `No user folder found for "${cleanUser}".` });
+  if (!userKey || !userFolders[userKey]) {
+    return res.status(404).json({ success: false, message: `No user folder found for "${String(loginId || '').trim()}".` });
   }
 
+  const folder = userFolders[userKey];
   if (folder.password !== String(password)) {
     return res.status(401).json({ success: false, message: 'Incorrect password.' });
   }
 
-  userFolders[cleanUser] = ensureFolderShape(folder);
+  userFolders[userKey] = ensureFolderShape(folder);
   saveFolders(userFolders);
-  return res.json({ success: true, folder: sanitizeFolder(userFolders[cleanUser]) });
+  return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
-// Fetch user folder
 app.get('/api/user/:username', (req, res) => {
-  const cleanUser = String(req.params.username || '').trim().toLowerCase();
-  const folder = userFolders[cleanUser];
+  const userKey = findUserKeyByIdentifier(req.params.username);
+  const folder = userKey ? userFolders[userKey] : null;
 
   if (!folder) {
     return res.status(404).json({ success: false, message: 'User folder not found.' });
   }
 
-  userFolders[cleanUser] = ensureFolderShape(folder);
-  return res.json({ success: true, folder: sanitizeFolder(userFolders[cleanUser]) });
+  userFolders[userKey] = ensureFolderShape(folder);
+  return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
-// Save a contact inside a user's folder
 app.post('/api/user/:username/contacts', (req, res) => {
-  const cleanUser = String(req.params.username || '').trim().toLowerCase();
-  const folder = userFolders[cleanUser];
+  const userKey = findUserKeyByIdentifier(req.params.username);
+  const folder = userKey ? userFolders[userKey] : null;
 
   if (!folder) {
     return res.status(404).json({ success: false, message: 'User folder not found.' });
@@ -215,47 +236,45 @@ app.post('/api/user/:username/contacts', (req, res) => {
     return res.status(400).json({ success: false, message: 'Contact name is required.' });
   }
 
-  userFolders[cleanUser] = ensureFolderShape(folder);
-  userFolders[cleanUser].contacts.unshift({ name, number });
+  userFolders[userKey] = ensureFolderShape(folder);
+  userFolders[userKey].contacts.unshift({ name, number });
   saveFolders(userFolders);
 
-  return res.json({ success: true, folder: sanitizeFolder(userFolders[cleanUser]) });
+  return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
-// Update display name or dark mode
 app.patch('/api/user/:username/settings', (req, res) => {
-  const cleanUser = String(req.params.username || '').trim().toLowerCase();
-  const folder = userFolders[cleanUser];
+  const userKey = findUserKeyByIdentifier(req.params.username);
+  const folder = userKey ? userFolders[userKey] : null;
 
   if (!folder) {
     return res.status(404).json({ success: false, message: 'User folder not found.' });
   }
 
-  userFolders[cleanUser] = ensureFolderShape(folder);
+  userFolders[userKey] = ensureFolderShape(folder);
 
   if (typeof req.body?.name === 'string' && req.body.name.trim()) {
-    userFolders[cleanUser].name = req.body.name.trim();
+    userFolders[userKey].name = req.body.name.trim();
   }
   if (typeof req.body?.isDarkMode === 'boolean') {
-    userFolders[cleanUser].isDarkMode = req.body.isDarkMode;
+    userFolders[userKey].isDarkMode = req.body.isDarkMode;
   }
 
   saveFolders(userFolders);
-  return res.json({ success: true, folder: sanitizeFolder(userFolders[cleanUser]) });
+  return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
-// Record purchase or transfer deduction (supports GCash, Maya/PayMaya, BDO, PayPal)
 app.post('/api/purchase', (req, res) => {
   const { username, item, title, price, amount, wallet, icon } = req.body || {};
-  const cleanUser = String(username || 'uriel').trim().toLowerCase();
-  const folder = userFolders[cleanUser];
+  const userKey = findUserKeyByIdentifier(username || 'uriel');
+  const folder = userKey ? userFolders[userKey] : null;
 
   if (!folder) {
-    return res.status(404).json({ success: false, message: `User folder "${cleanUser}" not found.` });
+    return res.status(404).json({ success: false, message: `User folder "${String(username || 'uriel')}" not found.` });
   }
 
-  userFolders[cleanUser] = ensureFolderShape(folder);
-  const targetFolder = userFolders[cleanUser];
+  userFolders[userKey] = ensureFolderShape(folder);
+  const targetFolder = userFolders[userKey];
 
   const itemName = String(item || title || 'Expense').trim();
   const cost = Number(price !== undefined ? price : amount);
@@ -283,6 +302,7 @@ app.post('/api/purchase', (req, res) => {
     title: itemName,
     amount: Number(cost.toFixed(2)),
     wallet: selectedWallet,
+    type: 'expense',
     icon: icon || 'fa-bag-shopping',
     timestamp: new Date().toLocaleString()
   };
@@ -290,11 +310,71 @@ app.post('/api/purchase', (req, res) => {
   targetFolder.transactions.unshift(newTx);
   saveFolders(userFolders);
 
-  console.log(`[PURCHASE] Folder: ${cleanUser} | ${itemName} | -₱${cost.toFixed(2)} (${selectedWallet})`);
+  console.log(`[PURCHASE] Folder: ${userKey} | ${itemName} | -₱${cost.toFixed(2)} (${selectedWallet})`);
 
   return res.json({
     success: true,
     message: `Paid ₱${cost.toFixed(2)} for ${itemName} via ${selectedWallet.toUpperCase()}.`,
+    transaction: newTx,
+    folder: sanitizeFolder(targetFolder)
+  });
+});
+
+app.get('/api/admin/users', (req, res) => {
+  userFolders = loadFolders();
+  const usersList = Object.keys(userFolders).map((key) => sanitizeFolder(userFolders[key]));
+  return res.json({ success: true, users: usersList });
+});
+
+app.post('/api/admin/send-money', (req, res) => {
+  const { identifier, username, wallet, amount, note } = req.body || {};
+  const userKey = findUserKeyByIdentifier(identifier || username);
+  const selectedWallet = normalizeWallet(wallet);
+  const creditAmount = Number(amount);
+  const transferNote = String(note || 'External Deposit Transfer').trim() || 'External Deposit Transfer';
+
+  if (!userKey) {
+    return res.status(400).json({ success: false, message: 'Recipient username or Gmail is required.' });
+  }
+
+  if (Number.isNaN(creditAmount) || creditAmount <= 0) {
+    return res.status(400).json({ success: false, message: 'Amount must be greater than 0.' });
+  }
+
+  const folder = userFolders[userKey];
+  if (!folder) {
+    return res.status(404).json({ success: false, message: 'User folder not found.' });
+  }
+
+  userFolders[userKey] = ensureFolderShape(folder);
+  const targetFolder = userFolders[userKey];
+
+  if (targetFolder.balances[selectedWallet] === undefined) {
+    return res.status(400).json({ success: false, message: `Invalid wallet "${selectedWallet}".` });
+  }
+
+  const roundedAmount = Number(creditAmount.toFixed(2));
+  targetFolder.balances[selectedWallet] = Number((targetFolder.balances[selectedWallet] + roundedAmount).toFixed(2));
+
+  const newTx = {
+    id: Date.now(),
+    title: transferNote,
+    amount: roundedAmount,
+    wallet: selectedWallet,
+    type: 'deposit',
+    icon: 'fa-paper-plane',
+    timestamp: new Date().toLocaleString()
+  };
+
+  targetFolder.transactions.unshift(newTx);
+  saveFolders(userFolders);
+
+  console.log(`[ADMIN TRANSFER] Folder: ${userKey} | +₱${roundedAmount.toFixed(2)} (${selectedWallet}) | ${transferNote}`);
+
+  return res.json({
+    success: true,
+    username: targetFolder.username,
+    message: `Sent ₱${roundedAmount.toFixed(2)} to ${targetFolder.username}'s ${selectedWallet.toUpperCase()} account.`,
     transaction: newTx,
     folder: sanitizeFolder(targetFolder)
   });
@@ -305,6 +385,7 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log('=====================================================');
   console.log('Personal Expense Tracker Server is running!');
   console.log(`Laptop Dashboard: http://localhost:${PORT}/Expense.html`);
+  console.log(`Admin Portal:     http://localhost:${PORT}/admin.html`);
   console.log(`Phone GCash Page:   http://${ip}:${PORT}/gcash.html`);
   console.log(`Phone PayMaya Page: http://${ip}:${PORT}/paymaya.html`);
   console.log('Press Ctrl + C to stop the server.');
