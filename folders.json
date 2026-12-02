@@ -1,0 +1,54 @@
+{
+  "uriel": {
+    "name": "Uriel Nacional",
+    "username": "uriel",
+    "password": "password123",
+    "isDarkMode": false,
+    "balances": {
+      "gcash": 15330,
+      "maya": 8200.5,
+      "bdo": 45300,
+      "paypal": 1250
+    },
+    "contacts": [
+      {
+        "name": "Marco Santos",
+        "number": "0917 555 0142"
+      },
+      {
+        "name": "Bea Reyes",
+        "number": "0918 555 0189"
+      },
+      {
+        "name": "Lia Cruz",
+        "number": "0995 555 0198"
+      }
+    ],
+    "transactions": [
+      {
+        "id": 1796195183802,
+        "title": "Send to Zalds Mogol Errold",
+        "amount": 120,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/2/2026, 3:06:23 PM"
+      },
+      {
+        "id": 1,
+        "title": "Shoes",
+        "amount": 3499,
+        "wallet": "gcash",
+        "icon": "fa-shoe-prints",
+        "timestamp": "2026-12-01 08:30 AM"
+      },
+      {
+        "id": 2,
+        "title": "Coffee",
+        "amount": 185,
+        "wallet": "maya",
+        "icon": "fa-mug-hot",
+        "timestamp": "2026-12-01 07:45 AM"
+      }
+    ]
+  }
+}

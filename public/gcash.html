@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCash Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #222;
+        }
+
+        
+        .status-bar {
+            background-color: #005ce6; 
+            color: #ffffff;
+            padding: 12px 24px 4px 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-icons i {
+            margin-left: 4px;
+        }
+
+        
+        .app-header {
+            background-color: #005ce6;
+            color: #ffffff;
+            padding: 15px 20px 60px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .greeting {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .username {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        
+        .app-body {
+            flex: 1;
+            padding: 0 20px;
+            margin-top: -45px; 
+            overflow-y: auto;
+            padding-bottom: 80px; 
+        }
+
+        
+        .balance-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .balance-title {
+            display: flex;
+            justify-content: space-between;
+            color: #666666;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111111;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .currency {
+            font-size: 22px;
+            margin-right: 2px;
+        }
+
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px 10px;
+            background: #ffffff;
+            padding: 15px 10px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            margin-bottom: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .service-item:hover .icon-wrapper {
+            transform: scale(1.05);
+        }
+
+        .service-item span {
+            font-size: 11px;
+            color: #333333;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        
+        .blue-bg   { background-color: #e6f0ff; color: #005ce6; }
+        .green-bg  { background-color: #e6f7ed; color: #10b981; }
+        .orange-bg { background-color: #fff1e6; color: #f59e0b; }
+        .purple-bg { background-color: #f3e8ff; color: #8b5cf6; }
+        .red-bg    { background-color: #fee2e2; color: #ef4444; }
+        .teal-bg   { background-color: #e0f2fe; color: #0ea5e9; }
+        .yellow-bg { background-color: #fef9c3; color: #eab308; }
+        .gray-bg   { background-color: #f3f4f6; color: #6b7280; }
+
+        
+        .promo-section {
+            margin-top: 25px;
+        }
+
+        .promo-section h3 {
+            font-size: 14px;
+            color: #222;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #005ce6 0%, #003b99 100%);
+            border-radius: 14px;
+            padding: 20px;
+            color: #ffffff;
+            height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        .promo-content h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .promo-content p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65px;
+            background-color: #ffffff;
+            border-top: 1px solid #eeeeee;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #888888;
+            gap: 4px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: #005ce6;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-slate-900 p-0 sm:p-4">
+
+    
+    <div class="w-full sm:max-w-[420px] h-[100vh] sm:h-[880px] bg-white sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
+
+        
+        <div class="bg-gradient-to-b from-[#0052CC] to-[#0070FF] text-white px-4 pt-5 pb-8 relative rounded-b-[24px] shadow-lg z-10">
+
+            
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-white text-[#0052CC] font-extrabold flex items-center justify-center text-sm shadow">
+                        G
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-blue-200 uppercase font-semibold tracking-wider flex items-center gap-1">
+                            <span>Folder:</span>
+                            <input id="target-folder-input" type="text" value="uriel" onchange="syncMobileBalance()" class="bg-blue-700/70 text-white font-mono text-[10px] px-1.5 py-0.5 rounded border border-blue-400/50 w-20 focus:outline-none">
+                        </div>
+                        <h1 id="gcash-greeting-name" class="text-lg font-bold leading-tight">Hello!</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 bg-opacity-60 text-xs px-2.5 py-1 rounded-full font-medium border border-blue-400">Order on GStocks Now!</span>
+                    <button onclick="openModal('Help & Support', 'Welcome to GCash Help Center! How can we assist you today?')" class="bg-blue-700 bg-opacity-70 hover:bg-blue-600 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-400 transition">HELP</button>
+                </div>
+            </div>
+
+            
+            <div class="flex justify-between items-center border-b border-blue-400 border-opacity-40 pb-2 mb-5">
+                <button onclick="switchTab('Wallet')" id="tab-Wallet" class="text-sm font-bold text-white pb-1 relative transition">
+                    Wallet
+                    <div id="indicator-Wallet" class="absolute -bottom-2 left-0 right-0 h-1 bg-white rounded-full"></div>
+                </button>
+                <button onclick="switchTab('Save')" id="tab-Save" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+                    Save
+                    <div id="indicator-Save" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+                </button>
+                <button onclick="switchTab('Borrow')" id="tab-Borrow" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+                    Borrow
+                    <div id="indicator-Borrow" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+                </button>
+                <button onclick="switchTab('Invest')" id="tab-Invest" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+                    Invest
+                    <div id="indicator-Invest" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+                </button>
+            </div>
+
+            
+            <div class="flex justify-between items-end">
+                <div>
+                    <div class="text-xs text-blue-200 font-medium tracking-wide uppercase mb-1 flex items-center space-x-1">
+                        <span>AVAILABLE BALANCE</span>
+                        <button onclick="toggleBalance()" class="focus:outline-none hover:text-white transition">
+                            <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="text-2xl font-extrabold tracking-wider flex items-center space-x-1">
+                        <span id="currency-symbol">₱</span>
+                        <span id="balance-amount">15,450.00</span>
+                    </div>
+                </div>
+                <button onclick="openCashInModal()" class="bg-white text-[#0052CC] hover:bg-blue-50 font-bold px-4 py-2 rounded-full text-sm shadow-md transition flex items-center space-x-1 transform active:scale-95">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>Cash In</span>
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="flex-1 overflow-y-auto pb-24 no-scrollbar">
+
+            
+            <div class="bg-white mx-4 -mt-3 rounded-2xl shadow-md p-4 grid grid-cols-4 gap-y-4 gap-x-2 text-center relative z-20 border border-slate-100">
+
+                
+                <div onclick="openSendMoneyModal()" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Send</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('Buy Load', 'Top up prepaid load for Globe, TM, Smart, TNT, DITO, and more.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Load</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('Bank Transfer', 'Send money to over 40+ local banks and e-wallets instantly.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Transfer</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('Pay Bills', 'Settle electric, water, credit card, and internet bills securely without lines.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Bills</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('GStocks PH', 'Trade local top Philippine stocks easily and securely right inside your GCash app.')" class="flex flex-col items-center cursor-pointer group relative">
+                    <span class="absolute -top-2 -right-1 bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-sm animate-pulse">BUY NOW</span>
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">GStocks PH</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('GCash Cards', 'Manage your physical GCash Visa/Mastercard and virtual cards.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Cards</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('A+ Rewards', 'Collect points, redeem vouchers, and win cashback rewards daily.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">A+ Rewards</span>
+                </div>
+
+                
+                <div onclick="openFeatureModal('Commute Pay', 'Scan QR codes for beep cards, buses, trains, and modern jeepney fares.')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Commute</span>
+                </div>
+
+            </div>
+
+            
+            <div class="mt-5 px-4">
+                <div class="flex justify-between items-center mb-2.5">
+                    <h2 class="text-sm font-bold text-slate-800">Send to Contacts</h2>
+                    <button onclick="openSendMoneyModal()" class="text-xs font-semibold text-[#0052CC] hover:underline">Send Money</button>
+                </div>
+                <div id="home-contacts-strip" class="flex space-x-3 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            
+            <div class="mt-5 px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-sm font-bold text-slate-800">Explore the App</h2>
+                    <button onclick="openFeatureModal('Explore All Services', 'Browse all 50+ integrated financial and lifestyle services on GCash.')" class="text-xs font-semibold text-[#0052CC] hover:underline">View All</button>
+                </div>
+
+                
+                <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-2">
+
+                    
+                    <div onclick="openFeatureModal('My Savings by CIMB', 'Earn up to 2.6% interest p.a. with zero minimum deposit.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-base mb-2">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">My Savings</span>
+                    </div>
+
+                    
+                    <div onclick="openFeatureModal('Investips', 'Learn expert tips and strategies on how to grow your wealth through GFunds & GStocks.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+                        <div class="w-10 h-10 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center text-base mb-2">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Investips</span>
+                    </div>
+
+                    
+                    <div onclick="openFeatureModal('Earn P20 Referral', 'Invite your friends to GCash and both of you get rewarded instantly!')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center text-xs font-bold mb-2 shadow">
+                            ₱20
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Earn P20...</span>
+                    </div>
+
+                    
+                    <div onclick="openFeatureModal('GLoan Cash Loan', 'Get instant cash loans up to ₱50,000 disbursed directly to your wallet.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+                        <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-base mb-2">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">GLoan</span>
+                    </div>
+
+                    
+                    <div onclick="openFeatureModal('GInsure Protection', 'Protect yourself and your loved ones with affordable insurance starting at ₱25.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+                        <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-base mb-2">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">GInsure</span>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div class="mt-5 px-4">
+                <div class="relative bg-gradient-to-r from-[#0047AB] via-[#0052CC] to-[#1E90FF] rounded-2xl p-5 text-white shadow-md overflow-hidden cursor-pointer" onclick="openFeatureModal('IPO is here! Buy GCash Shares', 'Participate in the historic public offering through GStocks PH. Invest today with low minimum capital requirements.')">
+                    
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white bg-opacity-10 rounded-full blur-xl"></div>
+                    <div class="relative z-10">
+                        <span class="bg-blue-600 bg-opacity-80 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider border border-blue-400">Featured Promo</span>
+                        <h3 class="text-xl font-extrabold mt-2 leading-snug">IPO is here!</h3>
+                        <h2 class="text-lg font-bold text-blue-100 mb-2">Buy GCash Shares with GStocks PH!</h2>
+                        <div class="inline-flex items-center space-x-1 text-xs font-semibold bg-white text-[#0052CC] px-3 py-1.5 rounded-full shadow">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mt-6 px-4 flex justify-between items-center text-slate-600 text-xs font-semibold">
+                <span>Recent GCash Deductions</span>
+                <i class="fa-solid fa-calendar-days text-slate-400"></i>
+            </div>
+
+            
+            <div id="gcash-recent-tx" class="mt-2 px-4 space-y-2"></div>
+
+        </div>
+
+        
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-white border-t border-slate-200 flex justify-around items-center px-2 z-30 shadow-lg">
+
+            
+            <button onclick="switchNav('Home')" id="nav-Home" class="flex flex-col items-center justify-center text-[#0052CC] transition flex-1">
+                <i class="fa-solid fa-house text-lg mb-1"></i>
+                <span class="text-[10px] font-bold">Home</span>
+            </button>
+
+            
+            <button onclick="switchNav('Inbox')" id="nav-Inbox" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1 relative">
+                <span class="absolute top-0 right-4 w-2 h-2 bg-red-500 rounded-full"></span>
+                <i class="fa-solid fa-envelope text-lg mb-1"></i>
+                <span class="text-[10px] font-medium">Inbox</span>
+            </button>
+            
+            <div class="flex-1 flex justify-center -mt-6">
+                <button onclick="openQRModal()" class="w-14 h-14 bg-[#0052CC] hover:bg-blue-600 text-white rounded-full flex items-center justify-center shadow-xl border-4 border-white transition transform active:scale-95 group">
+                    <i class="fa-solid fa-qrcode text-2xl group-hover:rotate-12 transition"></i>
+                </button>
+            </div>
+
+            
+            <button onclick="switchNav('Transactions')" id="nav-Transactions" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
+                <i class="fa-solid fa-receipt text-lg mb-1"></i>
+                <span class="text-[10px] font-medium">Transactions</span>
+            </button>
+
+            
+            <button onclick="switchNav('Profile')" id="nav-Profile" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
+                <i class="fa-solid fa-user text-lg mb-1"></i>
+                <span class="text-[10px] font-medium">Profile</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content-box">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 text-[#0052CC] flex items-center justify-center font-bold">
+                        <i id="modal-icon" class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-base font-bold text-slate-800">Feature Title</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-desc" class="text-sm text-slate-600 mb-5 leading-relaxed">Feature description and simulated interaction prompt goes here.</div>
+            <div id="modal-feedback" class="hidden mb-4 p-2.5 rounded-xl text-xs font-semibold"></div>
+            <div class="flex space-x-3" id="modal-buttons">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">Cancel</button>
+                <button onclick="handleModalAction()" id="modal-action-btn" class="flex-1 bg-[#0052CC] hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-md transition">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        const API_BASE = window.location.origin;
+
+        const FAKE_CONTACTS = [
+            { name: 'Marco Santos', number: '0917 555 0142', initials: 'MS', color: 'bg-blue-100 text-[#0052CC]' },
+            { name: 'Bea Reyes', number: '0918 555 0189', initials: 'BR', color: 'bg-emerald-100 text-emerald-700' },
+            { name: 'Carlo Mendoza', number: '0927 555 0114', initials: 'CM', color: 'bg-amber-100 text-amber-700' },
+            { name: 'Lia Cruz', number: '0995 555 0198', initials: 'LC', color: 'bg-purple-100 text-purple-700' }
+        ];
+
+        let isBalanceVisible = true;
+        let currentGcashBalance = 15450.00;
+        let activeTab = 'Wallet';
+        let activeNav = 'Home';
+        let modalMode = 'info';
+        let selectedContact = FAKE_CONTACTS[0];
+
+        function formatPeso(num) {
+            return Number(num || 0).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function renderBalanceDisplay() {
+            const balanceEl = document.getElementById('balance-amount');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (isBalanceVisible) {
+                balanceEl.innerText = formatPeso(currentGcashBalance);
+                eyeIcon.className = "fa-solid fa-eye text-xs";
+            } else {
+                balanceEl.innerText = "•••••";
+                eyeIcon.className = "fa-solid fa-eye-slash text-xs";
+            }
+        }
+
+        function toggleBalance() {
+            isBalanceVisible = !isBalanceVisible;
+            renderBalanceDisplay();
+        }
+
+        function renderHomeContacts() {
+            const strip = document.getElementById('home-contacts-strip');
+            strip.innerHTML = '';
+            FAKE_CONTACTS.forEach((contact, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => openSendMoneyModal(idx);
+                btn.className = 'min-w-[86px] flex flex-col items-center bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100 hover:border-[#0052CC] transition shrink-0';
+                btn.innerHTML = `
+                    <div class="w-9 h-9 rounded-full ${contact.color} font-bold text-xs flex items-center justify-center mb-1.5">
+                        ${contact.initials}
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-800 truncate w-full text-center">${contact.name.split(' ')[0]}</span>
+                    <span class="text-[9px] text-slate-400 truncate w-full text-center">${contact.number}</span>
+                `;
+                strip.appendChild(btn);
+            });
+        }
+
+        function renderRecentGcashTransactions(transactions = []) {
+            const list = document.getElementById('gcash-recent-tx');
+            const gcashOnly = transactions.filter(t => t.wallet === 'gcash').slice(0, 4);
+            if (gcashOnly.length === 0) {
+                list.innerHTML = '<div class="text-xs text-slate-400 py-2">No GCash deductions yet.</div>';
+                return;
+            }
+            list.innerHTML = gcashOnly.map(tx => `
+                <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-xs">
+                    <div>
+                        <div class="font-bold text-slate-800">${tx.title}</div>
+                        <div class="text-[10px] text-slate-400">${tx.timestamp || ''}</div>
+                    </div>
+                    <div class="font-bold text-rose-600">-₱${formatPeso(tx.amount)}</div>
+                </div>
+            `).join('');
+        }
+
+        async function syncMobileBalance() {
+            const username = (document.getElementById('target-folder-input').value || 'uriel').trim().toLowerCase();
+            try {
+                const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(username)}`);
+                const data = await res.json();
+                if (res.ok && data.success && data.folder) {
+                    currentGcashBalance = Number(data.folder.balances?.gcash ?? 0);
+                    document.getElementById('gcash-greeting-name').innerText = `Hello, ${(data.folder.name || username).split(' ')[0]}!`;
+                    renderBalanceDisplay();
+                    renderRecentGcashTransactions(data.folder.transactions || []);
+                }
+            } catch (err) {
+                console.error('Could not sync GCash balance:', err);
+            }
+        }
+
+        
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const tabs = ['Wallet', 'Save', 'Borrow', 'Invest'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const indicator = document.getElementById(`indicator-${t}`);
+
+                if (t === tabName) {
+                    btn.className = "text-sm font-bold text-white pb-1 relative transition";
+                    indicator.className = "absolute -bottom-2 left-0 right-0 h-1 bg-white rounded-full";
+                } else {
+                    btn.className = "text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white";
+                    indicator.className = "absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full";
+                }
+            });
+
+            if (tabName !== 'Wallet') {
+                openFeatureModal(`${tabName} Dashboard`, `Welcome to GCash ${tabName}! Explore high-yield savings, fast loans, and portfolio investments tailored for you.`);
+            }
+        }
+
+        
+        function switchNav(navName) {
+            activeNav = navName;
+            const navs = ['Home', 'Inbox', 'Transactions', 'Profile'];
+
+            navs.forEach(n => {
+                const btn = document.getElementById(`nav-${n}`);
+                if (n === navName) {
+                    btn.className = "flex flex-col items-center justify-center text-[#0052CC] transition flex-1";
+                } else {
+                    btn.className = "flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1";
+                }
+            });
+
+            if (navName !== 'Home') {
+                openFeatureModal(`${navName} View`, `You are currently viewing your GCash ${navName}. All recent updates and logs are displayed here.`);
+            }
+        }
+
+        
+        const modal = document.getElementById('custom-modal');
+        const modalContentBox = document.getElementById('modal-content-box');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalFeedback = document.getElementById('modal-feedback');
+        const modalActionBtn = document.getElementById('modal-action-btn');
+
+        function setFeedback(message, isError = false) {
+            modalFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-700', 'border-rose-200');
+            modalFeedback.classList.add(
+                'border',
+                ...(isError
+                    ? ['bg-rose-50', 'text-rose-700', 'border-rose-200']
+                    : ['bg-emerald-50', 'text-emerald-700', 'border-emerald-200'])
+            );
+            modalFeedback.innerText = message;
+        }
+
+        function openFeatureModal(title, description) {
+            modalMode = 'info';
+            modalActionBtn.innerText = 'Proceed';
+            modalFeedback.classList.add('hidden');
+            modalTitle.innerText = title;
+            modalDesc.innerText = description;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContentBox.classList.remove('scale-95');
+                modalContentBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function openSendMoneyModal(contactIndex = 0) {
+            modalMode = 'send';
+            selectedContact = FAKE_CONTACTS[contactIndex] || FAKE_CONTACTS[0];
+            modalActionBtn.innerText = 'Send Money';
+            modalFeedback.classList.add('hidden');
+            modalTitle.innerText = 'Send Money';
+
+            const contactsHtml = FAKE_CONTACTS.map((c, idx) => `
+                <button type="button" onclick="pickFakeContact(${idx})" id="fake-contact-btn-${idx}"
+                    class="flex flex-col items-center p-2 rounded-2xl border transition ${idx === contactIndex ? 'border-[#0052CC] bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'}">
+                    <div class="w-9 h-9 rounded-full ${c.color} font-bold text-xs flex items-center justify-center mb-1">${c.initials}</div>
+                    <span class="text-[11px] font-bold text-slate-800 truncate w-full text-center">${c.name.split(' ')[0]}</span>
+                    <span class="text-[9px] text-slate-400 truncate w-full text-center">${c.number}</span>
+                </button>
+            `).join('');
+
+            modalDesc.innerHTML = `
+                <div class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">Fake Contacts (Tap to Select)</label>
+                        <div class="grid grid-cols-4 gap-1.5">${contactsHtml}</div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Recipient Name</label>
+                        <input id="send-recipient-name" type="text" value="${selectedContact.name}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0052CC]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Mobile Number</label>
+                        <input id="send-recipient-number" type="text" value="${selectedContact.number}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-700 focus:outline-none focus:border-[#0052CC]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Amount (₱)</label>
+                        <input id="send-amount-input" type="number" step="0.01" min="1" value="250.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0052CC]">
+                        <div class="flex gap-1.5 mt-1.5">
+                            <button type="button" onclick="setQuickSendAmount(100)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-[10px] font-bold text-slate-700">₱100</button>
+                            <button type="button" onclick="setQuickSendAmount(250)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-[10px] font-bold text-slate-700">₱250</button>
+                            <button type="button" onclick="setQuickSendAmount(500)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-[10px] font-bold text-slate-700">₱500</button>
+                            <button type="button" onclick="setQuickSendAmount(1000)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-[10px] font-bold text-slate-700">₱1,000</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContentBox.classList.remove('scale-95');
+                modalContentBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function pickFakeContact(index) {
+            selectedContact = FAKE_CONTACTS[index];
+            FAKE_CONTACTS.forEach((_, idx) => {
+                const btn = document.getElementById(`fake-contact-btn-${idx}`);
+                if (!btn) return;
+                if (idx === index) {
+                    btn.className = 'flex flex-col items-center p-2 rounded-2xl border border-[#0052CC] bg-blue-50 transition';
+                } else {
+                    btn.className = 'flex flex-col items-center p-2 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 transition';
+                }
+            });
+            const nameInput = document.getElementById('send-recipient-name');
+            const numInput = document.getElementById('send-recipient-number');
+            if (nameInput) nameInput.value = selectedContact.name;
+            if (numInput) numInput.value = selectedContact.number;
+        }
+
+        function setQuickSendAmount(val) {
+            const input = document.getElementById('send-amount-input');
+            if (input) input.value = Number(val).toFixed(2);
+        }
+
+        function openCashInModal() {
+            openFeatureModal('Cash In via Linked Bank', 'Select your preferred partner bank (BPI, UnionBank, BDO, etc.) or over-the-counter outlet to cash in instantly with zero fees.');
+        }
+
+        function openQRModal() {
+            openFeatureModal('Scan QRPH Code', 'Position the QR code within the frame to send money or pay merchants instantly across any supported bank or e-wallet.');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContentBox.classList.remove('scale-100');
+            modalContentBox.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        async function handleModalAction() {
+            if (modalMode !== 'send') {
+                closeModal();
+                return;
+            }
+
+            const username = (document.getElementById('target-folder-input').value || 'uriel').trim().toLowerCase();
+            const recipient = (document.getElementById('send-recipient-name')?.value || selectedContact.name).trim();
+            const amount = parseFloat(document.getElementById('send-amount-input')?.value);
+
+            if (!recipient || Number.isNaN(amount) || amount <= 0) {
+                setFeedback('Please enter a valid recipient and amount.', true);
+                return;
+            }
+
+            modalActionBtn.disabled = true;
+            modalActionBtn.innerText = 'Sending...';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/purchase`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        item: `Send to ${recipient}`,
+                        title: `Send to ${recipient}`,
+                        price: amount,
+                        amount: amount,
+                        wallet: 'gcash',
+                        icon: 'fa-paper-plane'
+                    })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    setFeedback(data.message || 'Transfer failed.', true);
+                } else {
+                    currentGcashBalance = Number(data.folder?.balances?.gcash ?? (currentGcashBalance - amount));
+                    renderBalanceDisplay();
+                    renderRecentGcashTransactions(data.folder?.transactions || []);
+                    setFeedback(`Sent ₱${formatPeso(amount)} to ${recipient}! Deducted from GCash.`);
+                    setTimeout(() => {
+                        closeModal();
+                    }, 900);
+                }
+            } catch (err) {
+                setFeedback('Cannot reach laptop server at localhost:3000.', true);
+            } finally {
+                modalActionBtn.disabled = false;
+                modalActionBtn.innerText = 'Send Money';
+            }
+        }
+
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomeContacts();
+            renderBalanceDisplay();
+            syncMobileBalance();
+        });
+    </script>
+</body>
+</html>

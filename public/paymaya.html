@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Wallet UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#00D166',
+              lightGreen: '#E6FAEE',
+              textGreen: '#00B853',
+              darkBg: '#0F172A',
+              cardBg: '#F8FAF9',
+              black: '#F3F4F6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body{
+      background-color: black;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-200 min-h-screen flex items-center justify-center p-0 md:p-6 font-sans text-slate-800 antialiased selection:bg-emerald-100">
+
+  <div class="w-full max-w-[412px] h-[100vh] md:h-[860px] bg-white md:rounded-[48px] shadow-2xl relative overflow-hidden flex flex-col border-0 md:border-[8px] border-slate-900">
+
+    <div class="w-full pt-3 pb-1 px-7 flex items-center justify-between z-30 select-none bg-white">
+      <span class="text-[15px] font-bold tracking-tight text-slate-900">9:41</span>
+      <div class="flex items-center space-x-1.5 text-slate-900">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.2.2-.2.51 0 .71.1.1.23.15.35.15s.26-.05.35-.15l1.42-1.42C8.01 19.42 9.93 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/><path d="M7 12c0-2.76 2.24-5 5-5s5 2.24 5 5h-2c0-1.66-1.34-3-3-3s-3 1.34-3 3H7z"/></svg>
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.3c3.82 0 7.29 1.5 9.85 3.93L12 20.08 2.15 11.23C4.71 8.8 8.18 7.3 12 7.3z"/></svg>
+        <div class="w-5 h-2.5 border border-slate-900 rounded-[3px] p-[1px] flex items-center">
+          <div class="h-full w-full bg-slate-900 rounded-[1px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-3 pb-24 space-y-5">
+
+      
+      <div class="flex items-center justify-between pt-1">
+        
+        <div class="flex items-center space-x-2.5">
+          <div class="relative cursor-pointer transition hover:opacity-90">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200"
+                 alt="User Avatar"
+                 class="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100 shadow-sm"
+                 onerror="this.src='https://placehold.co/100x100/e2e8f0/475569?text=User'">
+          </div>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Folder</span>
+            <input id="maya-folder-input" type="text" value="uriel" onchange="syncMayaFromServer()"
+                   class="text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-lg w-24 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          </div>
+        </div>
+
+        
+        <button onclick="openSendModal()" class="relative p-2 rounded-full hover:bg-slate-100 transition active:scale-95" aria-label="Notifications">
+          <svg class="w-7 h-7 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-1.074-.85 5.978 5.978 0 011.523-2.61C4.301 16.03 3 14.125 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+          </svg>
+          <span class="absolute top-1 right-1 w-4 h-4 bg-emerald-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
+        </button>
+      </div>
+
+     
+      <div class="flex space-x-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
+        <button class="px-5 py-2 bg-slate-100 text-slate-900 font-bold text-sm rounded-full whitespace-nowrap shadow-sm">Wallet</button>
+        <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Savings</button>
+        <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Credit</button>
+        <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Loans</button>
+      </div>
+
+      
+      <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
+        
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <div class="flex items-baseline space-x-1">
+              <span class="text-2xl font-extrabold text-slate-900">₱</span>
+              <span id="balanceText" class="text-3xl font-extrabold tracking-tight text-slate-900">8,200.50</span>
+            </div>
+            
+            <button id="toggleBalance" class="text-slate-400 hover:text-slate-600 p-1 transition" aria-label="Toggle balance visibility">
+              <svg id="eyeIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="text-slate-400 font-medium">Wallet balance</span>
+            <button onclick="openSendModal()" class="text-emerald-500 font-bold hover:underline">Options</button>
+          </div>
+        </div>
+
+        
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button onclick="openSendModal()" class="w-full py-3 bg-[#EAFCEF] hover:bg-[#d5f7de] text-emerald-600 font-bold text-sm rounded-2xl transition active:scale-95 flex items-center justify-center">
+            Cash in
+          </button>
+          <button onclick="openSendModal()" class="w-full py-3 bg-[#EAFCEF] hover:bg-[#d5f7de] text-emerald-600 font-bold text-sm rounded-2xl transition active:scale-95 flex items-center justify-center">
+            Send
+          </button>
+        </div>
+      </div>
+
+      
+      <div class="grid grid-cols-4 gap-3">
+        
+        <button onclick="openSendModal()" class="flex flex-col items-center space-y-2 group">
+          <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
+            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 13.5l3 3m0 0l3-3m-3 3v-6m1.06-4.19l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Receive</span>
+        </button>
+
+        
+        <button onclick="openSendModal('Bills Payment')" class="flex flex-col items-center space-y-2 group">
+          <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
+            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Pay bills</span>
+        </button>
+
+        <!-- Mall -->
+        <button onclick="openSendModal('Mall Purchase')" class="flex flex-col items-center space-y-2 group">
+          <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
+            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Mall</span>
+        </button>
+
+        <!-- Buy load -->
+        <button onclick="openSendModal('Prepaid Load')" class="flex flex-col items-center space-y-2 group">
+          <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
+            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Buy load</span>
+        </button>
+      </div>
+
+      
+      <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-4">
+        
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-slate-900 text-base">Transactions</h2>
+          <button onclick="openSendModal()" class="text-xs font-bold text-emerald-500 hover:text-emerald-600 transition">+ Pay Contact</button>
+        </div>
+
+        
+        <div id="maya-transactions-list" class="space-y-4">
+
+          
+          <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
+            <div class="flex items-center space-x-3">
+              <div class="w-11 h-11 rounded-full bg-[#006241] flex items-center justify-center text-white font-bold text-lg shadow-sm flex-shrink-0">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug">Starbucks coffee</h3>
+                <p class="text-xs text-slate-400 font-medium">Today</p>
+              </div>
+            </div>
+            <span class="font-bold text-slate-900 text-sm">- ₱42.32</span>
+          </div>
+
+          
+          <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
+            <div class="flex items-center space-x-3">
+              <div class="w-11 h-11 rounded-full bg-[#E5F9ED] text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+                m
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug">Deposit money</h3>
+                <p class="text-xs text-slate-400 font-medium">03/01/25</p>
+              </div>
+            </div>
+            <span class="font-bold text-slate-900 text-sm">- ₱500.00</span>
+          </div>
+
+          
+          <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
+            <div class="flex items-center space-x-3">
+              <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center text-lg flex-shrink-0">
+                👩‍🍳
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug">Starbucks coffee</h3>
+                <p class="text-xs text-slate-400 font-medium">02/01/25</p>
+              </div>
+            </div>
+            <span class="font-bold text-emerald-500 text-sm">₱42.32</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div id="maya-payment-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="maya-modal-title" class="text-base font-bold text-slate-900">Send Payment</h3>
+            <p class="text-xs text-slate-400">Pick a saved contact or add one, then enter amount</p>
+          </div>
+          <button onclick="closeSendModal()" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+        </div>
+
+        
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">Saved Contacts (Tap to Select)</label>
+          <div id="saved-contacts-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-2">
+          <span class="block text-[10px] font-bold uppercase text-slate-500">Save New Contact</span>
+          <div class="flex gap-2">
+            <input id="new-contact-name" type="text" placeholder="Name (e.g. Carlo)" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none">
+            <input id="new-contact-number" type="text" placeholder="0917..." class="w-28 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-mono focus:outline-none">
+            <button onclick="saveNewContact()" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">
+              Save
+            </button>
+          </div>
+        </div>
+
+        
+        <form onsubmit="handleMayaPayment(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Recipient / Item</label>
+            <input id="pay-recipient-input" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Amount to Pay (₱)</label>
+            <input id="pay-amount-input" type="number" step="0.01" min="0.01" required placeholder="150.00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-emerald-500">
+          </div>
+          <div id="maya-pay-status" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="closeSendModal()" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              Cancel
+            </button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#00D166] hover:bg-[#00B853] text-white text-xs font-extrabold shadow-md">
+              Pay Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    
+    <div class="absolute bottom-5 left-0 right-0 flex justify-center px-6 z-30 pointer-events-none">
+      <div class="bg-black/90 backdrop-blur-md rounded-2xl py-2.5 px-6 flex items-center space-x-8 shadow-xl pointer-events-auto border border-white/10">
+
+        
+        <button class="text-emerald-400 hover:text-emerald-300 transition active:scale-95 p-1" aria-label="Home">
+          <span class="font-extrabold text-2xl leading-none">m</span>
+        </button>
+
+        
+        <button onclick="openSendModal()" class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Scan QR Code">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 13.5h2.25v2.25H13.5v-2.25zM16.5 16.5h2.25v2.25H16.5v-2.25zM13.5 18.75h2.25v2.25H13.5v-2.25zM18.75 13.5h2.25v2.25h-2.25v-2.25z" />
+          </svg>
+        </button>
+
+        
+        <button class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Menu Grid">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  
+  <script>
+    const API_BASE = window.location.origin;
+    const CONTACTS_KEY = 'paymaya_saved_contacts';
+
+    const DEFAULT_CONTACTS = [
+      { name: 'Marco Santos', number: '0917 555 0142' },
+      { name: 'Bea Reyes', number: '0918 555 0189' },
+      { name: 'Lia Cruz', number: '0995 555 0198' }
+    ];
+
+    const balanceText = document.getElementById('balanceText');
+    const toggleBalance = document.getElementById('toggleBalance');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    let isHidden = false;
+    let realBalance = 8200.50;
+    let savedContacts = loadContacts();
+    let activeContactName = savedContacts[0]?.name || 'Marco Santos';
+
+    function formatPeso(num) {
+      return Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function renderBalance() {
+      if (isHidden) {
+        balanceText.textContent = '••••.••';
+        eyeIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+        `;
+      } else {
+        balanceText.textContent = formatPeso(realBalance);
+        eyeIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        `;
+      }
+    }
+
+    toggleBalance.addEventListener('click', () => {
+      isHidden = !isHidden;
+      renderBalance();
+    });
+
+    function loadContacts() {
+      try {
+        const raw = localStorage.getItem(CONTACTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(DEFAULT_CONTACTS));
+      return [...DEFAULT_CONTACTS];
+    }
+
+    function saveNewContact() {
+      const nameInput = document.getElementById('new-contact-name');
+      const numberInput = document.getElementById('new-contact-number');
+      const name = (nameInput.value || '').trim();
+      const number = (numberInput.value || '').trim() || '0917 000 0000';
+
+      if (!name) {
+        setPayStatus('Please enter a contact name to save.', true);
+        return;
+      }
+
+      savedContacts.unshift({ name, number });
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(savedContacts));
+      activeContactName = name;
+      document.getElementById('pay-recipient-input').value = name;
+      nameInput.value = '';
+      numberInput.value = '';
+      renderSavedContacts();
+      setPayStatus(`Saved ${name} to contacts.`);
+    }
+
+    function selectSavedContact(name) {
+      activeContactName = name;
+      const recipientInput = document.getElementById('pay-recipient-input');
+      if (recipientInput) recipientInput.value = name;
+      renderSavedContacts();
+    }
+
+    function renderSavedContacts() {
+      const box = document.getElementById('saved-contacts-container');
+      if (!box) return;
+      box.innerHTML = savedContacts.map(c => {
+        const isSelected = c.name === activeContactName;
+        return `
+          <button type="button" onclick="selectSavedContact('${c.name.replace(/'/g, "\\'")}')"
+            class="px-3 py-2 rounded-2xl border text-left shrink-0 transition ${isSelected ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">
+            <div class="text-xs font-bold">${c.name}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${c.number}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setPayStatus(msg, isError = false) {
+      const statusEl = document.getElementById('maya-pay-status');
+      statusEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'bg-rose-50', 'text-rose-700', 'border-rose-200');
+      statusEl.classList.add(
+        'border',
+        ...(isError
+          ? ['bg-rose-50', 'text-rose-700', 'border-rose-200']
+          : ['bg-emerald-50', 'text-emerald-700', 'border-emerald-200'])
+      );
+      statusEl.textContent = msg;
+    }
+
+    function openSendModal(presetTitle = '') {
+      renderSavedContacts();
+      document.getElementById('maya-modal-title').textContent = presetTitle || 'Send Payment';
+      document.getElementById('pay-recipient-input').value = presetTitle || activeContactName || '';
+      document.getElementById('pay-amount-input').value = '';
+      document.getElementById('maya-pay-status').classList.add('hidden');
+      document.getElementById('maya-payment-modal').classList.remove('hidden');
+    }
+
+    function closeSendModal() {
+      document.getElementById('maya-payment-modal').classList.add('hidden');
+    }
+
+    function prependTransactionRow(title, amount) {
+      const list = document.getElementById('maya-transactions-list');
+      const initial = (title || 'P').charAt(0).toUpperCase();
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition';
+      row.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-full bg-[#E5F9ED] text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0">
+            ${initial}
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm leading-snug">${title}</h3>
+            <p class="text-xs text-slate-400 font-medium">Just now</p>
+          </div>
+        </div>
+        <span class="font-bold text-slate-900 text-sm">- ₱${formatPeso(amount)}</span>
+      `;
+      list.prepend(row);
+    }
+
+    async function handleMayaPayment(e) {
+      e.preventDefault();
+      const folder = (document.getElementById('maya-folder-input').value || 'uriel').trim().toLowerCase();
+      const recipient = (document.getElementById('pay-recipient-input').value || '').trim();
+      const amount = parseFloat(document.getElementById('pay-amount-input').value);
+
+      if (!recipient || Number.isNaN(amount) || amount <= 0) {
+        setPayStatus('Enter a recipient and a valid amount.', true);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/purchase`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: folder,
+            item: `Pay ${recipient}`,
+            title: `Pay ${recipient}`,
+            price: amount,
+            amount: amount,
+            wallet: 'maya',
+            icon: 'fa-paper-plane'
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          setPayStatus(data.message || 'Payment failed.', true);
+          return;
+        }
+
+        realBalance = Number(data.folder?.balances?.maya ?? (realBalance - amount));
+        renderBalance();
+        prependTransactionRow(`Pay ${recipient}`, amount);
+        setPayStatus(`Paid ₱${formatPeso(amount)} to ${recipient}!`);
+        setTimeout(() => {
+          closeSendModal();
+        }, 700);
+      } catch (err) {
+        
+        if (realBalance < amount) {
+          setPayStatus('Insufficient balance.', true);
+          return;
+        }
+        realBalance = Number((realBalance - amount).toFixed(2));
+        renderBalance();
+        prependTransactionRow(`Pay ${recipient}`, amount);
+        setPayStatus(`Paid ₱${formatPeso(amount)} to ${recipient} (local).`);
+        setTimeout(() => {
+          closeSendModal();
+        }, 700);
+      }
+    }
+
+    async function syncMayaFromServer() {
+      const folder = (document.getElementById('maya-folder-input').value || 'uriel').trim().toLowerCase();
+      try {
+        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(folder)}`);
+        const data = await res.json();
+        if (res.ok && data.success && data.folder?.balances?.maya !== undefined) {
+          realBalance = Number(data.folder.balances.maya);
+          renderBalance();
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBalance();
+      renderSavedContacts();
+      syncMayaFromServer();
+    });
+  </script>
+</body>
+</html>
