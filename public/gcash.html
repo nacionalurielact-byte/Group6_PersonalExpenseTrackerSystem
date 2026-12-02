@@ -1,465 +1,348 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PayTrackSystem - Personal Expense Tracker System</title>
+  <title>GCash Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            gcash: '#005CE6',
-            maya: '#1BA085',
-            bdo: '#002A54',
-            paypal: '#003087',
-          }
-        }
-      }
-    }
-  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(156, 163, 175, 0.4);
-      border-radius: 9999px;
-    }
-    .phone-notch {
-      width: 120px;
-      height: 20px;
-      background-color: #111;
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-    }
-    .pulse-glow {
-      box-shadow: 0 0 25px -5px rgba(59, 130, 246, 0.5);
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300">
+<body class="flex justify-center items-center min-h-screen bg-slate-900 p-0 sm:p-4">
 
-  <div id="app" class="min-h-screen flex flex-col">
+  <div class="w-full sm:max-w-[420px] h-[100vh] sm:h-[880px] bg-white sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
 
-    <div id="landing-screen" class="hidden min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white relative overflow-hidden">
-      <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-      <nav class="max-w-7xl w-full mx-auto px-6 py-6 flex justify-between items-center relative z-10">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
-            <i class="fa-solid font-bold fa-wallet"></i>
+    <div class="bg-gradient-to-b from-[#0052CC] to-[#0070FF] text-white px-4 pt-5 pb-8 relative rounded-b-[24px] shadow-lg z-10">
+      <div class="flex justify-between items-center mb-4 gap-2">
+        <div class="flex items-center space-x-2 min-w-0">
+          <div id="user-avatar" class="w-8 h-8 rounded-full bg-white text-[#0052CC] font-extrabold flex items-center justify-center text-sm shadow shrink-0">
+            U
           </div>
-          <span class="text-xl font-bold tracking-tight text-white">PayTrack<span class="text-blue-400">System</span></span>
-        </div>
-        <div class="flex items-center space-x-4">
-          <button onclick="openAuthModal('login')" class="px-5 py-2.5 text-sm font-semibold text-slate-200 hover:text-white transition">Log In</button>
-          <button onclick="openAuthModal('signup')" class="px-5 py-2.5 text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 transition transform active:scale-95">Get Started</button>
-        </div>
-      </nav>
-
-      <main class="max-w-5xl mx-auto px-6 text-center my-auto py-12 relative z-10">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
-          <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Live Multi-Wallet Sync Simulation
-        </span>
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-          Personal Expense Tracker System <br class="hidden sm:inline">
-          <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-teal-300 bg-clip-text text-transparent">GCash, Maya & Bank Accounts</span>
-        </h1>
-        <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-          Monitor your balances, run real-time payment simulations from your phone demo, and analyze itemized purchase histories all in one unified system.
-        </p>
-      </main>
-
-      <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-800/80">
-        PayTrackSystem &copy; 2026 - Personal Expense Tracker System
-      </footer>
-    </div>
-
-    <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
-        <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="text-center mb-6">
-          <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl">
-            <i class="fa-solid fa-lock"></i>
+          <div class="min-w-0">
+            <div class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider truncate">GCash Wallet</div>
+            <h1 id="user-display-name" class="text-base font-bold leading-tight truncate">Loading...</h1>
           </div>
-          <h3 id="auth-title" class="text-2xl font-bold">Welcome Back</h3>
-          <p id="auth-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Enter your details to access your account</p>
         </div>
 
-        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-          <div id="name-field" class="hidden">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Full Name</label>
-            <input type="text" id="auth-name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Uriel Nacional">
+        <div class="flex items-center space-x-2 shrink-0">
+          <div class="flex items-center bg-blue-700/70 border border-blue-400/60 rounded-full px-2.5 py-1 text-xs">
+            <span class="text-blue-200 mr-1">@</span>
+            <input
+              id="active-username-input"
+              type="text"
+              value="uriel"
+              aria-label="Username"
+              class="bg-transparent text-white font-semibold w-16 focus:outline-none"
+            >
+            <button
+              type="button"
+              onclick="loadUserData()"
+              title="Load User"
+              class="text-blue-100 hover:text-white ml-1"
+            >
+              <i class="fa-solid fa-rotate-right text-[11px]"></i>
+            </button>
           </div>
-          <div id="gmail-field" class="hidden">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Gmail</label>
-            <input type="email" id="auth-gmail" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="uriel@gmail.com">
-          </div>
-          <div>
-            <label id="login-identifier-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Username or Gmail</label>
-            <input type="text" id="auth-username" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="uriel or uriel@gmail.com">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Password</label>
-            <input type="password" id="auth-password" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••">
-          </div>
-          <button type="submit" id="auth-submit-btn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30 transition">
-            Log In
+          <button
+            type="button"
+            onclick="openInfoModal('Help & Support', 'Enter a registered username at the top (default: uriel) to sync your GCash balance and log expenses to MySQL.')"
+            class="bg-blue-700/70 hover:bg-blue-600 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-400 transition"
+          >
+            HELP
           </button>
-        </form>
-
-        <div class="mt-6 text-center text-xs text-slate-500">
-          <span id="auth-toggle-text">Don't have an account?</span>
-          <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-blue-600 dark:text-blue-400 font-semibold ml-1 hover:underline">Sign Up</button>
         </div>
       </div>
-    </div>
 
-    <div id="dashboard-screen" class="hidden min-h-screen flex flex-col md:flex-row bg-slate-100 dark:bg-slate-950">
+      <div class="flex justify-between items-center border-b border-blue-400/40 pb-2 mb-5">
+        <button type="button" onclick="switchTab('Wallet')" id="tab-Wallet" class="text-sm font-bold text-white pb-1 relative transition">
+          Wallet
+          <div id="indicator-Wallet" class="absolute -bottom-2 left-0 right-0 h-1 bg-white rounded-full"></div>
+        </button>
+        <button type="button" onclick="switchTab('Save')" id="tab-Save" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+          Save
+          <div id="indicator-Save" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+        </button>
+        <button type="button" onclick="switchTab('Borrow')" id="tab-Borrow" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+          Borrow
+          <div id="indicator-Borrow" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+        </button>
+        <button type="button" onclick="switchTab('Invest')" id="tab-Invest" class="text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white">
+          Invest
+          <div id="indicator-Invest" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
+        </button>
+      </div>
 
-      <aside class="w-full md:w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0">
+      <div class="flex justify-between items-end">
         <div>
-          <div class="p-6 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20">
-                <i class="fa-solid fa-wallet text-sm"></i>
-              </div>
-              <div class="leading-none">
-                <h2 class="font-bold text-base tracking-tight">PayTrack<span class="text-blue-500">System</span></h2>
-                <span class="text-[10px] text-slate-400 font-mono">localhost:3000</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-5 mx-4 my-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/50 flex items-center space-x-3">
-            <div id="user-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center text-lg shadow-sm shrink-0">
-              UN
-            </div>
-            <div class="overflow-hidden">
-              <h4 id="user-display-name" class="font-bold text-sm truncate">User</h4>
-              <p id="user-email-tag" class="text-xs text-slate-500 dark:text-slate-400 truncate">uriel@gmail.com</p>
-            </div>
-          </div>
-
-          <nav class="px-4 space-y-1">
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold text-sm">
-              <i class="fa-solid fa-chart-pie w-5"></i>
-              <span>Dashboard</span>
-            </a>
-            <button onclick="openSettingsModal()" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition font-medium text-sm">
-              <i class="fa-solid fa-gear w-5"></i>
-              <span>Settings</span>
+          <div class="text-xs text-blue-200 font-medium tracking-wide uppercase mb-1 flex items-center space-x-1.5">
+            <span>AVAILABLE BALANCE</span>
+            <button type="button" onclick="toggleBalance()" class="focus:outline-none hover:text-white transition">
+              <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
             </button>
-          </nav>
+          </div>
+          <div class="text-2xl font-extrabold tracking-wider flex items-center space-x-1">
+            <span>₱</span>
+            <span id="balance-amount">80000.00</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="openCashInModal()"
+          class="bg-white text-[#0052CC] hover:bg-blue-50 font-bold px-4 py-2 rounded-full text-sm shadow-md transition flex items-center space-x-1 transform active:scale-95"
+        >
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span>Cash In</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pb-24 no-scrollbar">
+
+      <div id="feedback-banner" class="hidden mx-4 mt-4 px-3.5 py-2.5 rounded-xl text-xs font-semibold border"></div>
+
+      <div class="bg-white mx-4 -mt-3 rounded-2xl shadow-md p-4 grid grid-cols-4 gap-y-4 gap-x-2 text-center relative z-20 border border-slate-100 mt-3">
+        <div onclick="openPayModal('Send Money', 'Send Transfer', 'fa-paper-plane')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-paper-plane"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">Send</span>
         </div>
 
-        <div class="p-4 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-400 text-center">
-          Connected Localhost:3000
+        <div onclick="openPayModal('Buy Load', 'Prepaid Load', 'fa-mobile-screen-button')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">Load</span>
         </div>
-      </aside>
 
-      <main class="flex-1 overflow-y-auto p-4 md:p-8">
+        <div onclick="openPayModal('Bank Transfer', 'Bank Transfer', 'fa-building-columns')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">Transfer</span>
+        </div>
 
-        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Financial Overview</h1>
-            <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400">Real time dynamic balance updates & phone payment detection</p>
+        <div onclick="openPayModal('Pay Bills', 'Bills Payment', 'fa-file-invoice-dollar')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
           </div>
-          <div class="flex items-center space-x-3">
-            <span id="gcash-detector-pill" class="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 text-xs font-semibold flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span id="gcash-detector-text">GCash Detector Ready</span>
-            </span>
-          </div>
-        </header>
+          <span class="text-xs font-medium text-slate-700">Bills</span>
+        </div>
 
-        <div id="gcash-live-banner" class="hidden mb-6 p-4 rounded-2xl bg-blue-600 text-white shadow-lg flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <div>
-              <div class="text-[11px] uppercase tracking-wider font-bold text-blue-100">GCash Payment Detected</div>
-              <div id="gcash-live-banner-msg" class="text-sm font-bold">New GCash deduction recorded.</div>
-            </div>
+        <div onclick="openPayModal('GStocks PH', 'GStocks Order', 'fa-chart-line')" class="flex flex-col items-center cursor-pointer group relative">
+          <span class="absolute -top-2 -right-1 bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-sm">PAY</span>
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-chart-line"></i>
           </div>
-          <button onclick="selectAccount('gcash')" class="px-3 py-1.5 rounded-xl bg-white text-blue-700 text-xs font-bold hover:bg-blue-50 shrink-0">
-            View GCash History
+          <span class="text-xs font-medium text-slate-700">GStocks PH</span>
+        </div>
+
+        <div onclick="openPayModal('GCash Cards', 'Card Payment', 'fa-credit-card')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-credit-card"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">Cards</span>
+        </div>
+
+        <div onclick="openPayModal('A+ Rewards', 'Voucher Payment', 'fa-gift')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">A+ Rewards</span>
+        </div>
+
+        <div onclick="openPayModal('Commute Pay', 'Commute Fare', 'fa-bus')" class="flex flex-col items-center cursor-pointer group">
+          <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <span class="text-xs font-medium text-slate-700">Commute</span>
+        </div>
+      </div>
+
+      <div class="mt-5 px-4">
+        <div class="flex justify-between items-center mb-2.5">
+          <h2 class="text-sm font-bold text-slate-800">Recent GCash Activity</h2>
+          <button type="button" onclick="loadUserData()" class="text-xs font-semibold text-[#0052CC] hover:underline">
+            Sync
+          </button>
+        </div>
+        <div id="gcash-transactions-list" class="bg-white rounded-2xl border border-slate-100 shadow-sm divide-y divide-slate-100">
+          <div class="p-4 text-xs text-slate-400 text-center">Loading transactions...</div>
+        </div>
+      </div>
+
+      <div class="mt-5 px-4">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-sm font-bold text-slate-800">Explore the App</h2>
+          <button type="button" onclick="openPayModal('Quick Expense', 'GCash Expense', 'fa-bag-shopping')" class="text-xs font-semibold text-[#0052CC] hover:underline">
+            New Payment
           </button>
         </div>
 
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white p-6 md:p-8 shadow-2xl mb-8">
-          <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-            <div>
-              <span class="text-xs uppercase tracking-widest text-blue-300 font-semibold">Total Net Balance Across Accounts</span>
-              <div class="text-3xl md:text-5xl font-black tracking-tight mt-2 flex items-baseline gap-2">
-                <span class="text-blue-400">₱</span>
-                <span id="total-balance-display">0.00</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-2 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                Includes all connected e-wallets and bank accounts
-              </p>
+        <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-2">
+          <div onclick="openPayModal('My Savings', 'Savings Transfer', 'fa-piggy-bank')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+            <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-base mb-2">
+              <i class="fa-solid fa-piggy-bank"></i>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 text-center">
-                <span class="block text-[11px] text-slate-300">Total Spent</span>
-                <span id="total-spent-display" class="font-bold text-lg text-rose-300">₱0.00</span>
-              </div>
-              <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 text-center">
-                <span class="block text-[11px] text-slate-300">GCash Spent</span>
-                <span id="gcash-spent-display" class="font-bold text-lg text-blue-200">₱0.00</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mb-8">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold">Connected Accounts & E-Wallets</h3>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Click account to filter ledger history</span>
+            <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">My Savings</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="accounts-grid">
-            <div onclick="selectAccount('gcash')" id="card-gcash" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
-              <div class="w-2 h-full bg-gcash absolute left-0 top-0"></div>
-              <div class="flex items-center justify-between mb-3 pl-2">
-                <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center">G</div>
-                  <span class="font-bold text-sm">GCash</span>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 font-semibold">Auto-Detect</span>
-              </div>
-              <div class="pl-2">
-                <span class="text-xs text-slate-400">Current Balance</span>
-                <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-                  ₱<span id="balance-gcash">0.00</span>
-                </div>
-              </div>
+          <div onclick="openInfoModal('Investips', 'Track your spending in GCash and move extra funds into your savings or investments.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+            <div class="w-10 h-10 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center text-base mb-2">
+              <i class="fa-solid fa-lightbulb"></i>
             </div>
-
-            <div onclick="selectAccount('maya')" id="card-maya" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
-              <div class="w-2 h-full bg-maya absolute left-0 top-0"></div>
-              <div class="flex items-center justify-between mb-3 pl-2">
-                <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">M</div>
-                  <span class="font-bold text-sm">Maya</span>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 font-semibold">E-Wallet</span>
-              </div>
-              <div class="pl-2">
-                <span class="text-xs text-slate-400">Current Balance</span>
-                <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-                  ₱<span id="balance-maya">0.00</span>
-                </div>
-              </div>
-            </div>
-
-            <div onclick="selectAccount('bdo')" id="card-bdo" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-900 dark:hover:border-blue-700 transition shadow-sm hover:shadow-md relative overflow-hidden group">
-              <div class="w-2 h-full bg-bdo absolute left-0 top-0"></div>
-              <div class="flex items-center justify-between mb-3 pl-2">
-                <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-blue-900 text-white font-bold text-xs flex items-center justify-center">BDO</div>
-                  <span class="font-bold text-sm">BDO Bank</span>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">Bank</span>
-              </div>
-              <div class="pl-2">
-                <span class="text-xs text-slate-400">Current Balance</span>
-                <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-                  ₱<span id="balance-bdo">0.00</span>
-                </div>
-              </div>
-            </div>
-
-            <div onclick="selectAccount('paypal')" id="card-paypal" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
-              <div class="w-2 h-full bg-paypal absolute left-0 top-0"></div>
-              <div class="flex items-center justify-between mb-3 pl-2">
-                <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-indigo-700 text-white font-bold text-xs flex items-center justify-center"><i class="fa-brands fa-paypal"></i></div>
-                  <span class="font-bold text-sm">PayPal</span>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 font-semibold">Global</span>
-              </div>
-              <div class="pl-2">
-                <span class="text-xs text-slate-400">Current Balance</span>
-                <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-                  ₱<span id="balance-paypal">0.00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h3 class="text-lg font-bold">Transaction History</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400" id="filter-status-label">Showing all transactions (GCash purchases auto-detected)</p>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <button id="reset-filter-btn" onclick="selectAccount('all')" class="hidden px-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">
-                Reset Filter <i class="fa-solid fa-xmark ml-1"></i>
-              </button>
-
-              <div class="relative w-full sm:w-64">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-xs text-slate-400"></i>
-                <input type="text" id="search-input" oninput="renderTransactions()" placeholder="Search any item you bought..." class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-            </div>
+            <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Investips</span>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-400 uppercase">
-                  <th class="py-3 px-4">Item / Description</th>
-                  <th class="py-3 px-4">Payment Wallet</th>
-                  <th class="py-3 px-4">Date & Time</th>
-                  <th class="py-3 px-4 text-right">Deduction Price</th>
-                  <th class="py-3 px-4 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="transaction-ledger-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-              </tbody>
-            </table>
-
-            <div id="empty-ledger-state" class="hidden py-12 text-center text-slate-400">
-              <i class="fa-solid fa-receipt text-3xl mb-3 opacity-40"></i>
-              <p class="text-sm">No expenses recorded yet for this selection.</p>
+          <div onclick="openCashInModal()" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+            <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center text-xs font-bold mb-2 shadow">
+              +₱
             </div>
+            <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Cash In</span>
           </div>
-        </div>
-      </main>
-    </div>
 
-    <div id="settings-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
-        <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <h3 class="text-xl font-bold mb-4">Account & System Settings</h3>
-
-        <div class="space-y-6">
-          <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
-            <div class="flex items-center space-x-3">
-              <i class="fa-solid fa-moon text-indigo-500 text-lg"></i>
-              <div>
-                <span class="font-bold text-sm block">Dark Theme Mode</span>
-                <span class="text-xs text-slate-500">Adjust interface appearance</span>
-              </div>
+          <div onclick="openPayModal('GLoan', 'Loan Payment', 'fa-hand-holding-dollar')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-base mb-2">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
             </div>
-            <button onclick="toggleDarkMode()" id="dark-toggle-btn" type="button" class="w-12 h-6 bg-slate-300 dark:bg-blue-600 rounded-full p-1 transition duration-300 flex items-center">
-              <div class="w-4 h-4 bg-white rounded-full shadow-md transform dark:translate-x-6 transition duration-300"></div>
-            </button>
+            <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">GLoan</span>
           </div>
 
-          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-3">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Update Profile Name</label>
-            <input type="text" id="setting-name-input" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" placeholder="New Display Name">
-
-            <button onclick="verifyAndUpdateName()" type="button" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl transition">
-              Verify & Update Name
-            </button>
-          </div>
-
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button onclick="logoutUser()" type="button" class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-sm font-semibold transition">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Log Out</span>
-            </button>
+          <div onclick="openPayModal('GInsure', 'Insurance Policy', 'fa-shield-halved')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
+            <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-base mb-2">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">GInsure</span>
           </div>
         </div>
       </div>
+
     </div>
 
-    <div id="api-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
-        <button onclick="closeApiDocsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
-          <i class="fa-solid fa-xmark"></i>
+    <div class="absolute bottom-0 left-0 right-0 h-20 bg-white border-t border-slate-200 flex justify-around items-center px-2 z-30 shadow-lg">
+      <button type="button" onclick="switchNav('Home')" id="nav-Home" class="flex flex-col items-center justify-center text-[#0052CC] transition flex-1">
+        <i class="fa-solid fa-house text-lg mb-1"></i>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+
+      <button type="button" onclick="switchNav('Inbox')" id="nav-Inbox" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1 relative">
+        <i class="fa-solid fa-envelope text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Inbox</span>
+      </button>
+
+      <div class="flex-1 flex justify-center -mt-6">
+        <button type="button" onclick="openPayModal('Scan QRPH Payment', 'QRPH Merchant Payment', 'fa-qrcode')" class="w-14 h-14 bg-[#0052CC] hover:bg-blue-600 text-white rounded-full flex items-center justify-center shadow-xl border-4 border-white transition transform active:scale-95">
+          <i class="fa-solid fa-qrcode text-2xl"></i>
         </button>
-
-        <div class="flex items-center space-x-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg font-bold">
-            <i class="fa-solid fa-server"></i>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold">Phone to Laptop Server Guide</h3>
-            <p class="text-xs text-slate-500">GCash Auto-Detection on localhost:3000</p>
-          </div>
-        </div>
       </div>
-    </div>
 
-    <div id="expense-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
-        <button onclick="closePurchaseModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      <button type="button" onclick="switchNav('Transactions')" id="nav-Transactions" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
+        <i class="fa-solid fa-receipt text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Transactions</span>
+      </button>
 
-        <h3 class="text-xl font-bold mb-4">Record Expense</h3>
-
-        <form onsubmit="handleManualExpenseSubmit(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Item / Expense Name</label>
-            <input type="text" id="expense-title-input" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" placeholder="Anything you bought (e.g. Hoodie, Milk Tea, Load)">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Amount Price (₱)</label>
-            <input type="number" step="0.01" min="0.01" id="expense-amount-input" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" placeholder="199.00">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Deduct From Wallet</label>
-            <select id="expense-wallet-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none font-semibold">
-              <option value="gcash">GCash</option>
-              <option value="maya">Maya</option>
-              <option value="bdo">BDO Bank</option>
-              <option value="paypal">PayPal</option>
-            </select>
-          </div>
-
-          <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition">
-            Process Payment Deduction
-          </button>
-        </form>
-      </div>
+      <button type="button" onclick="switchNav('Profile')" id="nav-Profile" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
+        <i class="fa-solid fa-user text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Profile</span>
+      </button>
     </div>
 
   </div>
 
-  <script>
-    const API_BASE = window.location.origin;
+  <div id="action-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-slate-800">
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-full bg-blue-100 text-[#0052CC] flex items-center justify-center font-bold">
+            <i id="modal-icon" class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 id="modal-title" class="text-base font-bold text-slate-800">Action</h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
 
-    let currentUser = null;
-    let authMode = 'login';
-    let selectedAccountFilter = 'all';
-    let lastKnownTxId = null;
-    let pollInterval = null;
+      <p id="modal-desc" class="text-xs text-slate-500 mb-4 leading-relaxed"></p>
+
+      <form id="modal-form" onsubmit="submitModalForm(event)" class="space-y-3">
+        <div id="title-field-wrapper">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Description / Note</label>
+          <input
+            id="modal-item-input"
+            type="text"
+            required
+            placeholder="e.g. Grocery or Load"
+            class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#0052CC]"
+          >
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₱)</label>
+          <input
+            id="modal-amount-input"
+            type="number"
+            step="0.01"
+            min="0.01"
+            required
+            placeholder="0.00"
+            class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#0052CC]"
+          >
+        </div>
+
+        <div class="flex space-x-3 pt-2">
+          <button type="button" onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+            Cancel
+          </button>
+          <button type="submit" id="modal-submit-btn" class="flex-1 bg-[#0052CC] hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-md transition">
+            Confirm
+          </button>
+        </div>
+      </form>
+
+      <div id="modal-info-only" class="hidden pt-2">
+        <button type="button" onclick="closeModal()" class="w-full bg-[#0052CC] hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isBalanceVisible = true;
+    let currentGcashBalance = 0;
+    let modalMode = 'purchase';
+    let modalIconClass = 'fa-bag-shopping';
+
+    function getUsername() {
+      const inputVal = document.getElementById('active-username-input').value.trim().toLowerCase();
+      return inputVal || 'uriel';
+    }
 
     function formatPeso(num) {
       return Number(num || 0).toLocaleString('en-US', {
@@ -468,491 +351,229 @@
       });
     }
 
-    function applyTheme() {
-      if (currentUser && currentUser.isDarkMode) {
-        document.documentElement.classList.add('dark');
+    function showBanner(msg, isError = false) {
+      const banner = document.getElementById('feedback-banner');
+      banner.textContent = msg;
+      banner.className = isError
+        ? 'mx-4 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-rose-50 border-rose-200 text-rose-700'
+        : 'mx-4 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-emerald-50 border-emerald-200 text-emerald-700';
+      banner.classList.remove('hidden');
+    }
+
+    function renderBalance() {
+      const balanceEl = document.getElementById('balance-amount');
+      const eyeIcon = document.getElementById('eye-icon');
+      if (isBalanceVisible) {
+        balanceEl.textContent = formatPeso(currentGcashBalance);
+        eyeIcon.className = 'fa-solid fa-eye text-xs';
       } else {
-        document.documentElement.classList.remove('dark');
+        balanceEl.textContent = '•••••';
+        eyeIcon.className = 'fa-solid fa-eye-slash text-xs';
       }
     }
 
-    function getUserGmail(user) {
-      if (!user) return '';
-      if (user.gmail && String(user.gmail).trim()) {
-        return String(user.gmail).trim();
+    function toggleBalance() {
+      isBalanceVisible = !isBalanceVisible;
+      renderBalance();
+    }
+
+    function renderTransactions(transactions = []) {
+      const listEl = document.getElementById('gcash-transactions-list');
+      const gcashTx = transactions.filter((t) => String(t.wallet || '').toLowerCase() === 'gcash').slice(0, 5);
+
+      if (gcashTx.length === 0) {
+        listEl.innerHTML = '<div class="p-4 text-xs text-slate-400 text-center">No GCash transactions yet.</div>';
+        return;
       }
-      const base = String(user.username || 'user').trim().toLowerCase();
-      return base.includes('@') ? base : `${base}@gmail.com`;
+
+      listEl.innerHTML = gcashTx.map((tx) => {
+        const isDeposit = tx.type === 'deposit';
+        const sign = isDeposit ? '+' : '-';
+        const colorClass = isDeposit ? 'text-emerald-600' : 'text-rose-600';
+        return `
+          <div class="px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-blue-50 text-[#0052CC] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid ${tx.icon || 'fa-receipt'}"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-800 truncate">${tx.title}</div>
+                <div class="text-[10px] text-slate-400 truncate">${tx.timestamp || ''}</div>
+              </div>
+            </div>
+            <div class="text-xs font-bold ${colorClass} shrink-0 ml-2">
+              ${sign}₱${formatPeso(tx.amount)}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function showLandingScreen() {
-      stopGcashDetectorPolling();
-      document.getElementById('landing-screen').classList.remove('hidden');
-      document.getElementById('dashboard-screen').classList.add('hidden');
+    function applyFolderToUI(folder) {
+      if (!folder) return;
+      const displayName = folder.name || folder.username;
+      document.getElementById('user-display-name').textContent = `Hi, ${displayName}!`;
+      document.getElementById('user-avatar').textContent = String(displayName).charAt(0).toUpperCase() || 'U';
+      currentGcashBalance = Number(folder.balances?.gcash ?? 0);
+      renderBalance();
+      renderTransactions(folder.transactions || []);
     }
 
-    function showDashboardScreen() {
-      document.getElementById('landing-screen').classList.add('hidden');
-      document.getElementById('dashboard-screen').classList.remove('hidden');
-      const txs = Array.isArray(currentUser?.transactions) ? currentUser.transactions : [];
-      lastKnownTxId = txs.length > 0 ? txs[0].id : null;
-      applyTheme();
-      updateDashboardData();
-      startGcashDetectorPolling();
-    }
-
-    function startGcashDetectorPolling() {
-      stopGcashDetectorPolling();
-      pollInterval = setInterval(() => {
-        if (currentUser && currentUser.username) {
-          syncFromServer(true);
-        }
-      }, 1500);
-    }
-
-    function stopGcashDetectorPolling() {
-      if (pollInterval) {
-        clearInterval(pollInterval);
-        pollInterval = null;
-      }
-    }
-
-    function triggerGcashDetectionAlert(tx) {
-      const banner = document.getElementById('gcash-live-banner');
-      const msg = document.getElementById('gcash-live-banner-msg');
-      const pillText = document.getElementById('gcash-detector-text');
-      const gcashCard = document.getElementById('card-gcash');
-
-      if (banner && msg) {
-        msg.innerText = `Bought/Paid "${tx.title}" — Deducted ₱${formatPeso(tx.amount)} from GCash (${tx.timestamp || 'Just now'}).`;
-        banner.classList.remove('hidden');
-      }
-      if (pillText) {
-        pillText.innerText = `GCash Detected: -₱${formatPeso(tx.amount)} (${tx.title})`;
-      }
-      if (gcashCard) {
-        gcashCard.classList.add('ring-2', 'ring-blue-500');
-        setTimeout(() => {
-          if (selectedAccountFilter !== 'gcash') {
-            gcashCard.classList.remove('ring-2', 'ring-blue-500');
-          }
-        }, 2500);
-      }
-    }
-
-    async function syncFromServer(detectNew = false) {
-      if (!currentUser || !currentUser.username) return;
+    async function loadUserData() {
+      const username = getUsername();
       try {
-        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(currentUser.username)}`);
+        const res = await fetch(`/api/user/${encodeURIComponent(username)}`);
         const data = await res.json();
-        if (!res.ok || !data.success || !data.folder) return;
-
-        const nextFolder = data.folder;
-        const nextTxs = Array.isArray(nextFolder.transactions) ? nextFolder.transactions : [];
-        const newestTx = nextTxs.length > 0 ? nextTxs[0] : null;
-
-        const changed = JSON.stringify(currentUser) !== JSON.stringify(nextFolder);
-        currentUser = nextFolder;
-
-        if (detectNew && newestTx && newestTx.id !== lastKnownTxId) {
-          lastKnownTxId = newestTx.id;
-          if (newestTx.wallet === 'gcash') {
-            triggerGcashDetectionAlert(newestTx);
-          }
-          applyTheme();
-          updateDashboardData();
-        } else if (changed) {
-          if (newestTx) lastKnownTxId = newestTx.id;
-          applyTheme();
-          updateDashboardData();
-        }
-      } catch (err) {
-      }
-    }
-
-    function openAuthModal(mode) {
-      authMode = mode;
-      updateAuthModalUI();
-      document.getElementById('auth-modal').classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
-    }
-
-    function toggleAuthMode() {
-      authMode = authMode === 'login' ? 'signup' : 'login';
-      updateAuthModalUI();
-    }
-
-    function updateAuthModalUI() {
-      const title = document.getElementById('auth-title');
-      const subtitle = document.getElementById('auth-subtitle');
-      const nameField = document.getElementById('name-field');
-      const gmailField = document.getElementById('gmail-field');
-      const gmailInput = document.getElementById('auth-gmail');
-      const identifierLabel = document.getElementById('login-identifier-label');
-      const submitBtn = document.getElementById('auth-submit-btn');
-      const toggleText = document.getElementById('auth-toggle-text');
-      const toggleBtn = document.getElementById('auth-toggle-btn');
-
-      if (authMode === 'signup') {
-        title.innerText = 'Create Account';
-        subtitle.innerText = 'Fill in your details to create your account';
-        nameField.classList.remove('hidden');
-        gmailField.classList.remove('hidden');
-        gmailInput.required = true;
-        identifierLabel.innerText = 'Username';
-        submitBtn.innerText = 'Create Account';
-        toggleText.innerText = 'Already have an account?';
-        toggleBtn.innerText = 'Log In';
-      } else {
-        title.innerText = 'Welcome Back';
-        subtitle.innerText = 'Log in with your username or Gmail to access your account';
-        nameField.classList.add('hidden');
-        gmailField.classList.add('hidden');
-        gmailInput.required = false;
-        identifierLabel.innerText = 'Username or Gmail';
-        submitBtn.innerText = 'Log In';
-        toggleText.innerText = "Don't have an account?";
-        toggleBtn.innerText = 'Sign Up';
-      }
-    }
-
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      const rawIdentifier = document.getElementById('auth-username').value.trim().toLowerCase();
-      const usernameInput = rawIdentifier.includes('@') ? rawIdentifier.split('@')[0] : rawIdentifier;
-      const passwordInput = document.getElementById('auth-password').value;
-      const nameInput = document.getElementById('auth-name').value.trim();
-      const gmailInput = document.getElementById('auth-gmail').value.trim().toLowerCase();
-
-      const endpoint = authMode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
-      const resolvedGmail = gmailInput || (rawIdentifier.includes('@') ? rawIdentifier : `${usernameInput}@gmail.com`);
-      const payload = authMode === 'signup'
-        ? { name: nameInput, username: usernameInput, gmail: resolvedGmail, password: passwordInput }
-        : { username: usernameInput, gmail: resolvedGmail, password: passwordInput };
-
-      try {
-        const res = await fetch(`${API_BASE}${endpoint}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          alert(data.message || 'Authentication failed.');
+        if (!res.ok || !data.success || !data.folder) {
+          showBanner(data.message || `User "${username}" not found in database.`, true);
           return;
         }
-
-        currentUser = {
-          ...data.folder,
-          gmail: data.folder?.gmail || resolvedGmail
-        };
-        localStorage.setItem('paytrack_active_session', currentUser.username.toLowerCase());
-        document.getElementById('auth-form').reset();
-        closeAuthModal();
-        showDashboardScreen();
+        applyFolderToUI(data.folder);
       } catch (err) {
-        alert('Cannot reach Node.js server at localhost:3000. Run `node server.js` first.');
+        showBanner('Cannot connect to server. Make sure node server.js and MySQL are running.', true);
       }
     }
 
-    function logoutUser() {
-      currentUser = null;
-      lastKnownTxId = null;
-      localStorage.removeItem('paytrack_active_session');
-      closeSettingsModal();
-      showLandingScreen();
-    }
-
-    function openApiDocsModal() {
-      document.getElementById('api-modal').classList.remove('hidden');
-    }
-
-    function closeApiDocsModal() {
-      document.getElementById('api-modal').classList.add('hidden');
-    }
-
-    function openSettingsModal() {
-      if (currentUser) {
-        document.getElementById('setting-name-input').value = currentUser.name || '';
-      }
-      document.getElementById('settings-modal').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settings-modal').classList.add('hidden');
-    }
-
-    async function toggleDarkMode() {
-      if (!currentUser) return;
-      currentUser.isDarkMode = !currentUser.isDarkMode;
-      applyTheme();
-
-      try {
-        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(currentUser.username)}/settings`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ isDarkMode: currentUser.isDarkMode })
-        });
-        const data = await res.json();
-        if (res.ok && data.success && data.folder) {
-          currentUser = data.folder;
-        }
-      } catch (err) {
-        console.error('Theme update error:', err);
-      }
-    }
-
-    async function verifyAndUpdateName() {
-      const newName = document.getElementById('setting-name-input').value.trim();
-      if (!newName || !currentUser) return;
-
-      try {
-        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(currentUser.username)}/settings`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: newName })
-        });
-        const data = await res.json();
-        if (res.ok && data.success && data.folder) {
-          currentUser = data.folder;
-          updateDashboardData();
-          alert('Verification Successful! Updated profile name.');
-          closeSettingsModal();
+    function switchTab(tabName) {
+      const tabs = ['Wallet', 'Save', 'Borrow', 'Invest'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const indicator = document.getElementById(`indicator-${t}`);
+        if (t === tabName) {
+          btn.className = 'text-sm font-bold text-white pb-1 relative transition';
+          indicator.className = 'absolute -bottom-2 left-0 right-0 h-1 bg-white rounded-full';
         } else {
-          alert(data.message || 'Could not update name.');
+          btn.className = 'text-sm font-semibold text-blue-200 pb-1 relative transition hover:text-white';
+          indicator.className = 'absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full';
         }
-      } catch (err) {
-        alert('Error updating name on server.');
-      }
-    }
-
-    function updateDashboardData() {
-      if (!currentUser) return;
-
-      const name = currentUser.name || currentUser.username || 'User';
-      document.getElementById('user-display-name').innerText = name;
-      document.getElementById('setting-name-input').value = name;
-      document.getElementById('user-email-tag').innerText = getUserGmail(currentUser);
-
-      const initials = name.split(/\s+/).filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
-      document.getElementById('user-avatar').innerText = initials || 'US';
-
-      const balances = currentUser.balances || { gcash: 0, maya: 0, bdo: 0, paypal: 0 };
-      document.getElementById('balance-gcash').innerText = formatPeso(balances.gcash);
-      document.getElementById('balance-maya').innerText = formatPeso(balances.maya);
-      document.getElementById('balance-bdo').innerText = formatPeso(balances.bdo);
-      document.getElementById('balance-paypal').innerText = formatPeso(balances.paypal);
-
-      const totalBalance = Object.values(balances).reduce((acc, curr) => acc + Number(curr || 0), 0);
-      document.getElementById('total-balance-display').innerText = formatPeso(totalBalance);
-
-      const txs = Array.isArray(currentUser.transactions) ? currentUser.transactions : [];
-      const totalSpent = txs.reduce((acc, tx) => acc + Number(tx.amount || 0), 0);
-      const gcashSpent = txs
-        .filter(tx => tx.wallet === 'gcash')
-        .reduce((acc, tx) => acc + Number(tx.amount || 0), 0);
-
-      document.getElementById('total-spent-display').innerText = '₱' + formatPeso(totalSpent);
-      document.getElementById('gcash-spent-display').innerText = '₱' + formatPeso(gcashSpent);
-
-      renderTransactions();
-    }
-
-    function renderTransactions() {
-      if (!currentUser) return;
-
-      const search = (document.getElementById('search-input')?.value || '').toLowerCase();
-      const tbody = document.getElementById('transaction-ledger-body');
-      const emptyState = document.getElementById('empty-ledger-state');
-
-      let filtered = Array.isArray(currentUser.transactions) ? [...currentUser.transactions] : [];
-
-      if (selectedAccountFilter !== 'all') {
-        filtered = filtered.filter(tx => tx.wallet === selectedAccountFilter);
-      }
-
-      if (search) {
-        filtered = filtered.filter(tx =>
-          String(tx.title || '').toLowerCase().includes(search) ||
-          String(tx.wallet || '').toLowerCase().includes(search)
-        );
-      }
-
-      tbody.innerHTML = '';
-
-      if (filtered.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
-      } else {
-        emptyState.classList.add('hidden');
-      }
-
-      filtered.forEach(tx => {
-        const walletBadgeClasses = {
-          gcash: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-          maya: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
-          bdo: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300',
-          paypal: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300'
-        };
-
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/40 transition';
-        tr.innerHTML = `
-          <td class="py-3.5 px-4">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm">
-                <i class="fa-solid ${tx.icon || 'fa-bag-shopping'}"></i>
-              </div>
-              <span class="font-bold text-slate-800 dark:text-slate-100">${tx.title}</span>
-            </div>
-          </td>
-          <td class="py-3.5 px-4">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${walletBadgeClasses[tx.wallet] || ''}">
-              ${tx.wallet}
-            </span>
-          </td>
-          <td class="py-3.5 px-4 text-xs text-slate-400 font-mono">
-            ${tx.timestamp}
-          </td>
-          <td class="py-3.5 px-4 text-right font-bold text-rose-600 dark:text-rose-400">
-            -₱${formatPeso(tx.amount)}
-          </td>
-          <td class="py-3.5 px-4 text-right">
-            <button onclick="deleteTransaction(${tx.id})" title="Delete transaction" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 transition">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
       });
     }
 
-    async function deleteTransaction(txId) {
-      if (!currentUser || !currentUser.username || !txId) return;
-      if (!confirm('Delete this transaction?')) return;
+    function switchNav(navName) {
+      const navs = ['Home', 'Inbox', 'Transactions', 'Profile'];
+      navs.forEach((n) => {
+        const btn = document.getElementById(`nav-${n}`);
+        btn.className = n === navName
+          ? 'flex flex-col items-center justify-center text-[#0052CC] transition flex-1'
+          : 'flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1';
+      });
 
-      try {
-        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(currentUser.username)}/transactions/${encodeURIComponent(txId)}`, {
-          method: 'DELETE'
-        });
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          alert(data.message || 'Could not delete transaction.');
-          return;
-        }
-
-        currentUser = data.folder;
-        const txs = Array.isArray(currentUser.transactions) ? currentUser.transactions : [];
-        lastKnownTxId = txs.length > 0 ? txs[0].id : null;
-        updateDashboardData();
-      } catch (err) {
-        alert('Error deleting transaction from server.');
+      if (navName === 'Transactions' || navName === 'Home') {
+        loadUserData();
       }
     }
 
-    function selectAccount(accountKey) {
-      selectedAccountFilter = accountKey;
-      const cards = document.querySelectorAll('.account-card');
-      const resetBtn = document.getElementById('reset-filter-btn');
-      const statusLabel = document.getElementById('filter-status-label');
-
-      cards.forEach(card => card.classList.remove('ring-2', 'ring-blue-500'));
-
-      if (accountKey !== 'all') {
-        const activeCard = document.getElementById(`card-${accountKey}`);
-        if (activeCard) activeCard.classList.add('ring-2', 'ring-blue-500');
-        resetBtn.classList.remove('hidden');
-        statusLabel.innerText = `Filtered by: ${accountKey.toUpperCase()}`;
-      } else {
-        resetBtn.classList.add('hidden');
-        statusLabel.innerText = 'Showing all transactions (GCash purchases auto-detected)';
-      }
-
-      renderTransactions();
+    function openPayModal(title, defaultItem, iconClass = 'fa-bag-shopping') {
+      modalMode = 'purchase';
+      modalIconClass = iconClass;
+      document.getElementById('modal-icon').className = `fa-solid ${iconClass}`;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = `Deduct from @${getUsername()}'s GCash balance in MySQL.`;
+      document.getElementById('title-field-wrapper').classList.remove('hidden');
+      document.getElementById('modal-item-input').required = true;
+      document.getElementById('modal-item-input').value = defaultItem;
+      document.getElementById('modal-amount-input').value = '';
+      document.getElementById('modal-submit-btn').textContent = 'Pay via GCash';
+      document.getElementById('modal-form').classList.remove('hidden');
+      document.getElementById('modal-info-only').classList.add('hidden');
+      document.getElementById('action-modal').classList.remove('hidden');
     }
 
-    function openPurchaseModal() {
-      document.getElementById('expense-modal').classList.remove('hidden');
+    function openCashInModal() {
+      modalMode = 'cashin';
+      modalIconClass = 'fa-plus';
+      document.getElementById('modal-icon').className = 'fa-solid fa-plus';
+      document.getElementById('modal-title').textContent = 'Cash In to GCash';
+      document.getElementById('modal-desc').textContent = `Add funds to @${getUsername()}'s GCash account in MySQL.`;
+      document.getElementById('title-field-wrapper').classList.remove('hidden');
+      document.getElementById('modal-item-input').required = false;
+      document.getElementById('modal-item-input').value = 'GCash Cash In';
+      document.getElementById('modal-amount-input').value = '';
+      document.getElementById('modal-submit-btn').textContent = 'Cash In Now';
+      document.getElementById('modal-form').classList.remove('hidden');
+      document.getElementById('modal-info-only').classList.add('hidden');
+      document.getElementById('action-modal').classList.remove('hidden');
     }
 
-    function closePurchaseModal() {
-      document.getElementById('expense-modal').classList.add('hidden');
+    function openInfoModal(title, description) {
+      modalMode = 'info';
+      document.getElementById('modal-icon').className = 'fa-solid fa-circle-info';
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = description;
+      document.getElementById('modal-form').classList.add('hidden');
+      document.getElementById('modal-info-only').classList.remove('hidden');
+      document.getElementById('action-modal').classList.remove('hidden');
     }
 
-    async function handleManualExpenseSubmit(e) {
+    function closeModal() {
+      document.getElementById('action-modal').classList.add('hidden');
+    }
+
+    async function submitModalForm(e) {
       e.preventDefault();
-      if (!currentUser) return;
+      const username = getUsername();
+      const item = document.getElementById('modal-item-input').value.trim();
+      const amount = parseFloat(document.getElementById('modal-amount-input').value);
+      const btn = document.getElementById('modal-submit-btn');
 
-      const title = document.getElementById('expense-title-input').value.trim();
-      const amount = parseFloat(document.getElementById('expense-amount-input').value);
-      const wallet = document.getElementById('expense-wallet-input').value;
-
-      if (!title || isNaN(amount) || amount <= 0) return;
-
-      try {
-        const res = await fetch(`${API_BASE}/api/purchase`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: currentUser.username,
-            item: title,
-            title: title,
-            price: amount,
-            amount: amount,
-            wallet: wallet,
-            icon: 'fa-bag-shopping'
-          })
-        });
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          alert(data.message || 'Could not record expense.');
-          return;
-        }
-
-        currentUser = data.folder;
-        if (data.transaction) {
-          lastKnownTxId = data.transaction.id;
-          if (wallet === 'gcash') {
-            triggerGcashDetectionAlert(data.transaction);
-          }
-        }
-        updateDashboardData();
-        closePurchaseModal();
-
-        document.getElementById('expense-title-input').value = '';
-        document.getElementById('expense-amount-input').value = '';
-      } catch (err) {
-        alert('Error sending expense to server.');
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      const sessionUser = localStorage.getItem('paytrack_active_session');
-      if (!sessionUser) {
-        showLandingScreen();
+      if (Number.isNaN(amount) || amount <= 0) {
+        showBanner('Please enter a valid amount greater than 0.', true);
         return;
       }
 
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+
       try {
-        const res = await fetch(`${API_BASE}/api/user/${encodeURIComponent(sessionUser)}`);
-        const data = await res.json();
-        if (res.ok && data.success && data.folder) {
-          currentUser = data.folder;
-          showDashboardScreen();
-        } else {
-          localStorage.removeItem('paytrack_active_session');
-          showLandingScreen();
+        if (modalMode === 'purchase') {
+          const res = await fetch('/api/purchase', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username,
+              item: item || 'GCash Expense',
+              amount,
+              wallet: 'gcash',
+              icon: modalIconClass
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            showBanner(data.message || 'Payment failed.', true);
+          } else {
+            applyFolderToUI(data.folder);
+            showBanner(data.message || 'GCash payment recorded.', false);
+            closeModal();
+          }
+        } else if (modalMode === 'cashin') {
+          const res = await fetch('/api/admin/send-money', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username,
+              wallet: 'gcash',
+              amount,
+              note: item || 'GCash Cash In'
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            showBanner(data.message || 'Cash in failed.', true);
+          } else {
+            applyFolderToUI(data.folder);
+            showBanner(data.message || 'GCash balance credited.', false);
+            closeModal();
+          }
         }
       } catch (err) {
-        showLandingScreen();
+        showBanner('Server connection error while saving to MySQL.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = modalMode === 'cashin' ? 'Cash In Now' : 'Pay via GCash';
       }
-    });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadUserData);
   </script>
 </body>
 </html>
