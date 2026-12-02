@@ -67,7 +67,7 @@
       <section id="tab-users" class="space-y-8">
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl md:text-3xl font-black tracking-tight">Registered User Folders</h1>
+            <h1 class="text-2xl md:text-3xl font-black tracking-tight">Registered User</h1>
             <p class="text-xs md:text-sm text-slate-400">Click any user container below to inspect their full balance breakdown and transaction ledger.</p>
           </div>
           <button onclick="loadUserFolders()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-slate-700 transition flex items-center gap-2">
@@ -77,7 +77,7 @@
         </header>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Select User Account (Folder)</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Select User Account</h3>
           <div id="users-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           </div>
         </div>
@@ -155,8 +155,8 @@
 
         <form onsubmit="handleAdminSendMoney(event)" class="bg-slate-950 p-6 md:p-8 rounded-2xl border border-slate-800 space-y-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Target Recipient (Username or Gmail)</label>
-            <input type="text" id="send-target-user" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. uriel or uriel@gmail.com">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Target Recipient</label>
+            <input type="text" id="send-target-user" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="uriel or uriel@gmail.com">
           </div>
 
           <div>
