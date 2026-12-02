@@ -9,6 +9,9 @@ const PORT = 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DB_FILE = path.join(__dirname, 'folders.json');
 
+const ADMIN_USERNAME = 'admin123';
+const ADMIN_PASSWORD = 'password12345';
+
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -166,6 +169,10 @@ app.post('/api/auth/signup', (req, res) => {
     return res.status(400).json({ success: false, message: 'Username and password are required.' });
   }
 
+  if (cleanUser === ADMIN_USERNAME) {
+    return res.status(409).json({ success: false, message: 'That username is reserved for admin.' });
+  }
+
   if (userFolders[cleanUser]) {
     return res.status(409).json({ success: false, message: 'User folder already exists. Please log in.' });
   }
@@ -192,7 +199,19 @@ app.post('/api/auth/signup', (req, res) => {
 
 app.post('/api/auth/login', (req, res) => {
   const { username, identifier, password } = req.body || {};
-  const loginId = identifier || username;
+  const loginId = String(identifier || username || '').trim().toLowerCase();
+
+  if (loginId === ADMIN_USERNAME) {
+    if (String(password) !== ADMIN_PASSWORD) {
+      return res.status(401).json({ success: false, message: 'Incorrect admin password.' });
+    }
+    return res.json({
+      success: true,
+      isAdmin: true,
+      redirectTo: '/admin.html'
+    });
+  }
+
   const userKey = findUserKeyByIdentifier(loginId);
 
   if (!userKey || !userFolders[userKey]) {
@@ -206,7 +225,7 @@ app.post('/api/auth/login', (req, res) => {
 
   userFolders[userKey] = ensureFolderShape(folder);
   saveFolders(userFolders);
-  return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
+  return res.json({ success: true, isAdmin: false, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
 app.get('/api/user/:username', (req, res) => {
@@ -243,6 +262,27 @@ app.post('/api/user/:username/contacts', (req, res) => {
   return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
 });
 
+app.delete('/api/user/:username/contacts/:index', (req, res) => {
+  const userKey = findUserKeyByIdentifier(req.params.username);
+  const folder = userKey ? userFolders[userKey] : null;
+
+  if (!folder) {
+    return res.status(404).json({ success: false, message: 'User folder not found.' });
+  }
+
+  userFolders[userKey] = ensureFolderShape(folder);
+  const idx = Number(req.params.index);
+
+  if (Number.isNaN(idx) || idx < 0 || idx >= userFolders[userKey].contacts.length) {
+    return res.status(404).json({ success: false, message: 'Contact not found.' });
+  }
+
+  userFolders[userKey].contacts.splice(idx, 1);
+  saveFolders(userFolders);
+
+  return res.json({ success: true, message: 'Contact deleted.', folder: sanitizeFolder(userFolders[userKey]) });
+});
+
 app.patch('/api/user/:username/settings', (req, res) => {
   const userKey = findUserKeyByIdentifier(req.params.username);
   const folder = userKey ? userFolders[userKey] : null;
@@ -262,6 +302,30 @@ app.patch('/api/user/:username/settings', (req, res) => {
 
   saveFolders(userFolders);
   return res.json({ success: true, folder: sanitizeFolder(userFolders[userKey]) });
+});
+
+app.delete('/api/user/:username/transactions/:id', (req, res) => {
+  const userKey = findUserKeyByIdentifier(req.params.username);
+  const folder = userKey ? userFolders[userKey] : null;
+
+  if (!folder) {
+    return res.status(404).json({ success: false, message: 'User folder not found.' });
+  }
+
+  userFolders[userKey] = ensureFolderShape(folder);
+  const txId = Number(req.params.id);
+  const beforeCount = userFolders[userKey].transactions.length;
+
+  userFolders[userKey].transactions = userFolders[userKey].transactions.filter(
+    (tx) => Number(tx.id) !== txId
+  );
+
+  if (userFolders[userKey].transactions.length === beforeCount) {
+    return res.status(404).json({ success: false, message: 'Transaction not found.' });
+  }
+
+  saveFolders(userFolders);
+  return res.json({ success: true, message: 'Transaction deleted.', folder: sanitizeFolder(userFolders[userKey]) });
 });
 
 app.post('/api/purchase', (req, res) => {
@@ -377,6 +441,26 @@ app.post('/api/admin/send-money', (req, res) => {
     message: `Sent ₱${roundedAmount.toFixed(2)} to ${targetFolder.username}'s ${selectedWallet.toUpperCase()} account.`,
     transaction: newTx,
     folder: sanitizeFolder(targetFolder)
+  });
+});
+
+app.delete('/api/admin/users/:username', (req, res) => {
+  const userKey = findUserKeyByIdentifier(req.params.username);
+
+  if (!userKey || !userFolders[userKey]) {
+    return res.status(404).json({ success: false, message: 'User folder not found.' });
+  }
+
+  if (userKey === 'uriel') {
+    return res.status(400).json({ success: false, message: 'Cannot delete the default uriel account.' });
+  }
+
+  delete userFolders[userKey];
+  saveFolders(userFolders);
+
+  return res.json({
+    success: true,
+    message: `User "${userKey}" deleted.`
   });
 });
 
