@@ -59,9 +59,7 @@
 
     <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-3 pb-24 space-y-5">
 
-      
       <div class="flex items-center justify-between pt-1">
-        
         <div class="flex items-center space-x-2.5">
           <div class="relative cursor-pointer transition hover:opacity-90">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200"
@@ -76,7 +74,6 @@
           </div>
         </div>
 
-        
         <button onclick="openSendModal()" class="relative p-2 rounded-full hover:bg-slate-100 transition active:scale-95" aria-label="Notifications">
           <svg class="w-7 h-7 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-1.074-.85 5.978 5.978 0 011.523-2.61C4.301 16.03 3 14.125 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
@@ -85,7 +82,6 @@
         </button>
       </div>
 
-     
       <div class="flex space-x-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
         <button class="px-5 py-2 bg-slate-100 text-slate-900 font-bold text-sm rounded-full whitespace-nowrap shadow-sm">Wallet</button>
         <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Savings</button>
@@ -93,9 +89,7 @@
         <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Loans</button>
       </div>
 
-      
       <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
-        
         <div class="space-y-1">
           <div class="flex items-center justify-between">
             <div class="flex items-baseline space-x-1">
@@ -116,7 +110,6 @@
           </div>
         </div>
 
-        
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button onclick="openSendModal()" class="w-full py-3 bg-[#EAFCEF] hover:bg-[#d5f7de] text-emerald-600 font-bold text-sm rounded-2xl transition active:scale-95 flex items-center justify-center">
             Cash in
@@ -127,9 +120,7 @@
         </div>
       </div>
 
-      
       <div class="grid grid-cols-4 gap-3">
-        
         <button onclick="openSendModal()" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -139,7 +130,6 @@
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Receive</span>
         </button>
 
-        
         <button onclick="openSendModal('Bills Payment')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -149,7 +139,6 @@
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Pay bills</span>
         </button>
 
-        <!-- Mall -->
         <button onclick="openSendModal('Mall Purchase')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -159,7 +148,6 @@
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Mall</span>
         </button>
 
-        <!-- Buy load -->
         <button onclick="openSendModal('Prepaid Load')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -170,18 +158,13 @@
         </button>
       </div>
 
-      
       <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-4">
-        
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-slate-900 text-base">Transactions</h2>
           <button onclick="openSendModal()" class="text-xs font-bold text-emerald-500 hover:text-emerald-600 transition">+ Pay Contact</button>
         </div>
 
-        
         <div id="maya-transactions-list" class="space-y-4">
-
-          
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-[#006241] flex items-center justify-center text-white font-bold text-lg shadow-sm flex-shrink-0">
@@ -197,7 +180,6 @@
             <span class="font-bold text-slate-900 text-sm">- ₱42.32</span>
           </div>
 
-          
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-[#E5F9ED] text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
@@ -211,7 +193,6 @@
             <span class="font-bold text-slate-900 text-sm">- ₱500.00</span>
           </div>
 
-          
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center text-lg flex-shrink-0">
@@ -224,13 +205,11 @@
             </div>
             <span class="font-bold text-emerald-500 text-sm">₱42.32</span>
           </div>
-
         </div>
       </div>
 
     </div>
 
-    
     <div id="maya-payment-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
@@ -241,13 +220,11 @@
           <button onclick="closeSendModal()" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
         </div>
 
-        
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">Saved Contacts (Tap to Select)</label>
           <div id="saved-contacts-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-2">
           <span class="block text-[10px] font-bold uppercase text-slate-500">Save New Contact</span>
           <div class="flex gap-2">
@@ -259,7 +236,6 @@
           </div>
         </div>
 
-        
         <form onsubmit="handleMayaPayment(event)" class="space-y-3">
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Recipient / Item</label>
@@ -282,16 +258,13 @@
       </div>
     </div>
 
-    
     <div class="absolute bottom-5 left-0 right-0 flex justify-center px-6 z-30 pointer-events-none">
       <div class="bg-black/90 backdrop-blur-md rounded-2xl py-2.5 px-6 flex items-center space-x-8 shadow-xl pointer-events-auto border border-white/10">
 
-        
         <button class="text-emerald-400 hover:text-emerald-300 transition active:scale-95 p-1" aria-label="Home">
           <span class="font-extrabold text-2xl leading-none">m</span>
         </button>
 
-        
         <button onclick="openSendModal()" class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Scan QR Code">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
@@ -299,7 +272,6 @@
           </svg>
         </button>
 
-        
         <button class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Menu Grid">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -311,7 +283,6 @@
 
   </div>
 
-  
   <script>
     const API_BASE = window.location.origin;
     const CONTACTS_KEY = 'paymaya_saved_contacts';
@@ -363,11 +334,15 @@
         const raw = localStorage.getItem(CONTACTS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed)) return parsed;
         }
       } catch (e) {}
       localStorage.setItem(CONTACTS_KEY, JSON.stringify(DEFAULT_CONTACTS));
       return [...DEFAULT_CONTACTS];
+    }
+
+    function persistContacts() {
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(savedContacts));
     }
 
     function saveNewContact() {
@@ -382,13 +357,33 @@
       }
 
       savedContacts.unshift({ name, number });
-      localStorage.setItem(CONTACTS_KEY, JSON.stringify(savedContacts));
+      persistContacts();
       activeContactName = name;
       document.getElementById('pay-recipient-input').value = name;
       nameInput.value = '';
       numberInput.value = '';
       renderSavedContacts();
       setPayStatus(`Saved ${name} to contacts.`);
+    }
+
+    function deleteSavedContact(index, event) {
+      if (event) event.stopPropagation();
+      const target = savedContacts[index];
+      if (!target) return;
+
+      savedContacts.splice(index, 1);
+      persistContacts();
+
+      const recipientInput = document.getElementById('pay-recipient-input');
+      if (activeContactName === target.name) {
+        activeContactName = savedContacts[0]?.name || '';
+        if (recipientInput && recipientInput.value === target.name) {
+          recipientInput.value = activeContactName;
+        }
+      }
+
+      renderSavedContacts();
+      setPayStatus(`Deleted ${target.name} from contacts.`);
     }
 
     function selectSavedContact(name) {
@@ -401,14 +396,28 @@
     function renderSavedContacts() {
       const box = document.getElementById('saved-contacts-container');
       if (!box) return;
-      box.innerHTML = savedContacts.map(c => {
+
+      if (!savedContacts.length) {
+        box.innerHTML = `<span class="text-xs text-slate-400 italic py-1">No saved contacts yet. Add one below.</span>`;
+        return;
+      }
+
+      box.innerHTML = savedContacts.map((c, idx) => {
         const isSelected = c.name === activeContactName;
+        const safeName = c.name.replace(/'/g, "\\'");
         return `
-          <button type="button" onclick="selectSavedContact('${c.name.replace(/'/g, "\\'")}')"
-            class="px-3 py-2 rounded-2xl border text-left shrink-0 transition ${isSelected ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">
-            <div class="text-xs font-bold">${c.name}</div>
-            <div class="text-[10px] text-slate-400 font-mono">${c.number}</div>
-          </button>
+          <div role="button" tabindex="0" onclick="selectSavedContact('${safeName}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSavedContact('${safeName}');}"
+            class="px-3 py-2 rounded-2xl border text-left shrink-0 transition cursor-pointer flex items-center gap-2 ${isSelected ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">
+            <div>
+              <div class="text-xs font-bold">${c.name}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${c.number}</div>
+            </div>
+            <button type="button" onclick="deleteSavedContact(${idx}, event)" title="Delete ${c.name}" aria-label="Delete ${c.name}"
+              class="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs font-bold">
+              ×
+            </button>
+          </div>
         `;
       }).join('');
     }
@@ -498,7 +507,6 @@
           closeSendModal();
         }, 700);
       } catch (err) {
-        
         if (realBalance < amount) {
           setPayStatus('Insufficient balance.', true);
           return;
